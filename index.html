@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: Adverbs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel Decorative for subtle African heritage headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            savannah: {
+              sand: '#FDF8F2',
+              ochre: '#D97706',
+              terracotta: '#C2410C',
+              acacia: '#15803D',
+              earth: '#291D18',
+              clay: '#3B2820',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-page: #FDF8F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FEF3E2;
+      --text-primary: #1F1612;
+      --text-secondary: #57433A;
+      --border-card: #E7D5C4;
+      --accent-primary: #C2410C;
+      --accent-secondary: #D97706;
+    }
+
+    html.dark {
+      --bg-page: #140F0D;
+      --bg-card: #211815;
+      --bg-subtle: #2D211D;
+      --text-primary: #FAF5F0;
+      --text-secondary: #D6C5B8;
+      --border-card: #47352E;
+      --accent-primary: #F97316;
+      --accent-secondary: #FBBF24;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* African Geometric Kente / Maasai Beadwork Accent Strip */
+    .african-pattern-bar {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #C2410C 0px,
+        #C2410C 24px,
+        #F59E0B 24px,
+        #F59E0B 48px,
+        #15803D 48px,
+        #15803D 72px,
+        #1D4ED8 72px,
+        #1D4ED8 96px,
+        #991B1B 96px,
+        #991B1B 120px
+      );
+    }
+
+    /* MANDATORY: Shiny Blue Border around answer boxes, name, and date */
+    .shiny-blue-box {
+      border: 2.5px solid #2563EB !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28), 0 0 12px rgba(37, 99, 235, 0.35) !important;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .shiny-blue-box:focus {
+      outline: none !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.45), 0 0 18px rgba(37, 99, 235, 0.55) !important;
+    }
+
+    html.dark .shiny-blue-box {
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 0 14px rgba(56, 189, 248, 0.4) !important;
+      background-color: #1A1310;
+      color: #FAF5F0;
+    }
+
+    /* Locked state after checking answers */
+    .locked-input {
+      opacity: 0.92;
+      cursor: not-allowed !important;
+    }
+
+    .answer-correct {
+      border-color: #16A34A !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.3) !important;
+      background-color: rgba(22, 163, 74, 0.08) !important;
+    }
+
+    .answer-incorrect {
+      border-color: #DC2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3) !important;
+      background-color: rgba(220, 38, 38, 0.08) !important;
+    }
+
+    /* Media container ensuring full fit without distortion */
+    .media-frame {
+      width: 100%;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 2px solid var(--border-card);
+      background-color: var(--bg-subtle);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .media-frame video {
+      width: 100%;
+      max-height: 75vh;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Puzzle & Syntax Tiles */
+    .puzzle-slot {
+      aspect-ratio: 1 / 1;
+      border: 1px dashed rgba(194, 65, 12, 0.45);
+      position: relative;
+      overflow: hidden;
+      background: rgba(217, 119, 6, 0.06);
+      touch-action: manipulation;
+    }
+
+    .puzzle-piece {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .puzzle-piece:active {
+      cursor: grabbing;
+      transform: scale(0.97);
+    }
+
+    .puzzle-piece.selected-piece {
+      outline: 3px solid #2563EB;
+      z-index: 10;
+      transform: scale(1.03);
+    }
+
+    .word-chip {
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .word-chip:active {
+      cursor: grabbing;
+    }
+
+    /* Print Styles: Start printing cleanly at the very top of the page */
+    @media print {
+      @page {
+        margin: 0.4in;
+        size: auto;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #section-results {
+        display: block !important;
+        position: static !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .print-card {
+        break-inside: avoid;
+        border: 1px solid #CCC !important;
+        background: #FFF !important;
+        color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top African Pattern Strip -->
+  <div class="african-pattern-bar no-print"></div>
+
+  <!-- Sticky Global Header -->
+  <header class="sticky top-0 z-40 border-b backdrop-blur-md bg-white/95 dark:bg-[#1E1613]/95 border-amber-200/80 dark:border-[#47352E] shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-600 via-amber-600 to-green-700 flex items-center justify-center text-white shadow-md shrink-0" aria-hidden="true">
+            <!-- Maasai Shield & Spears SVG Icon -->
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+              <line x1="6" y1="30" x2="30" y2="6" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="30" y1="30" x2="6" y2="6" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="18" cy="18" rx="8" ry="13" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M18 6V30M11 18H25" stroke="#FBBF24" stroke-width="1.8"/>
+              <circle cx="18" cy="18" r="2.5" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-stone-900 dark:text-amber-50">
+              Mr. Rocha’s English Class: Adverbs
+            </h1>
+            <p class="text-xs sm:text-sm text-amber-800 dark:text-amber-300 font-medium">
+              East African &amp; Maasai Cultural Edition • Interactive Academic Worksheet
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Right Controls: Theme Toggle, Submit & Print -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()"
+            class="flex items-center gap-2 px-3 py-2 rounded-xl font-semibold text-xs sm:text-sm border border-amber-300 dark:border-stone-600 bg-amber-50 dark:bg-stone-800 text-stone-800 dark:text-amber-100 hover:bg-amber-100 dark:hover:bg-stone-700 transition shadow-sm"
+            aria-label="Toggle Dark and Light Mode">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark Mode</span>
+          </button>
+
+          <button type="button" onclick="submitWorksheet()"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 text-white shadow-md transition">
+            <span>📊</span>
+            <span>Submit &amp; Results</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Name, Date Calendar & Progress Bar -->
+      <div class="mt-3 pt-3 border-t border-amber-100 dark:border-stone-800 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-4">
+          <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-amber-200 mb-1">
+            Student Full Name
+          </label>
+          <input id="studentName" type="text" placeholder="Enter your full name..."
+            class="shiny-blue-box w-full px-3 py-1.5 text-sm font-medium bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="studentDate" class="block text-xs font-bold uppercase tracking-wider text-stone-700 dark:text-amber-200 mb-1">
+            Date (Select Calendar)
+          </label>
+          <input id="studentDate" type="date"
+            class="shiny-blue-box w-full px-3 py-1.5 text-sm font-medium bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="flex justify-between items-center text-xs font-bold text-stone-700 dark:text-amber-200 mb-1">
+            <span id="progressLabel">Section: Introduction (1 of 13)</span>
+            <span id="checkedCountLabel">0 / 11 Activities Checked</span>
+          </div>
+          <div class="w-full h-3.5 bg-amber-100 dark:bg-stone-800 rounded-full overflow-hidden border border-amber-300/70 dark:border-stone-700">
+            <div id="globalProgressBar" class="h-full bg-gradient-to-r from-orange-600 via-amber-500 to-emerald-600 transition-all duration-300" style="width: 7.7%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Pill Navigator -->
+      <nav aria-label="Activity Sections" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button type="button" onclick="goToSection(0)" id="nav-pill-0" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Intro</button>
+        <button type="button" onclick="goToSection(1)" id="nav-pill-1" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 1</button>
+        <button type="button" onclick="goToSection(2)" id="nav-pill-2" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 2</button>
+        <button type="button" onclick="goToSection(3)" id="nav-pill-3" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 3</button>
+        <button type="button" onclick="goToSection(4)" id="nav-pill-4" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 4</button>
+        <button type="button" onclick="goToSection(5)" id="nav-pill-5" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 5</button>
+        <button type="button" onclick="goToSection(6)" id="nav-pill-6" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 6</button>
+        <button type="button" onclick="goToSection(7)" id="nav-pill-7" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 7</button>
+        <button type="button" onclick="goToSection(8)" id="nav-pill-8" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 8</button>
+        <button type="button" onclick="goToSection(9)" id="nav-pill-9" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 9</button>
+        <button type="button" onclick="goToSection(10)" id="nav-pill-10" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 10</button>
+        <button type="button" onclick="goToSection(11)" id="nav-pill-11" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Act 11</button>
+        <button type="button" onclick="submitWorksheet()" id="nav-pill-12" class="nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition">Results</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 0: INTRODUCTION (Image1 ONLY shown here)          -->
+    <!-- ========================================================= -->
+    <section id="section-0" class="worksheet-section space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 mb-3">
+          <span>🌍</span> Welcome to Mr. Rocha’s English Class
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-amber-50 mb-3">
+          Mastering Adverbs Through the Heritage of East Africa
+        </h2>
+        <p class="text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed mb-6">
+          <em>Karibu!</em> Welcome to an interactive journey exploring <strong>English Adverbs</strong>, syntax, listening comprehension, literature, and SAT vocabulary—all inspired by the vibrant traditions, courage, and wisdom of the <strong>Maasai people of East Africa</strong>.
+        </p>
+
+        <!-- Image1: ONLY displayed in the Introduction, fitting completely and correctly -->
+        <div class="media-frame shadow-md mb-6">
+          <img id="introImage1" src="Image1.jpg" data-base="Image1" alt="African Heritage and Maasai Culture Introduction" onerror="handleImageFallback(this)" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700">
+            <h3 class="font-bold text-orange-800 dark:text-amber-300 text-sm mb-1">1. Identify Yourself</h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300">Type your full name and select today’s date from the dropdown calendar in the top bar.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700">
+            <h3 class="font-bold text-orange-800 dark:text-amber-300 text-sm mb-1">2. Check Each Activity</h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300">Click <strong>Check Answers</strong> in each activity to see instant feedback. Once checked, answers lock.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700">
+            <h3 class="font-bold text-orange-800 dark:text-amber-300 text-sm mb-1">3. Submit &amp; Print</h3>
+            <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300">Click <strong>Submit &amp; Results</strong> anytime to view colorful analytics, 8 study tips, and print from the top.</p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-4 border-t border-amber-100 dark:border-stone-800">
+          <button type="button" onclick="goToSection(1)"
+            class="px-6 py-3 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 shadow-md transition flex items-center gap-2">
+            <span>Start Activity 1: Video Summary</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 1: VIDEO SUMMARY                                 -->
+    <!-- ========================================================= -->
+    <section id="section-1" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 1 of 11 • Multimedia Writing
+          </span>
+          <span id="status-badge-1" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 1: Video Summary
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          Watch the video carefully. <strong>Tell Mr. Rocha about the video. Write 5 sentences.</strong> Try to include descriptive adverbs (e.g., <em>remarkably, traditionally, skillfully, deeply, vividly</em>).
+        </p>
+
+        <!-- Video1 full container width -->
+        <div class="media-frame shadow-md mb-5">
+          <video id="video1Player" controls preload="metadata" class="w-full">
+            <source src="Video1.mp4" type="video/mp4" />
+            <source src="Video1.webm" type="video/webm" />
+            <source src="Video1.mov" type="video/quicktime" />
+            Your browser does not support the HTML5 video tag. Ensure <code>Video1.mp4</code> is in the same folder.
+          </video>
+        </div>
+
+        <!-- C1 Sample Sentence -->
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border-l-4 border-amber-500 mb-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
+            CEFR C1 Level Sample Sentence
+          </p>
+          <p class="text-sm sm:text-base italic text-stone-800 dark:text-stone-200">
+            “Notwithstanding the intricate environmental pressures facing East Africa, the documentary <strong>eloquently</strong> illustrates how indigenous communities <strong>harmoniously</strong> preserve ancestral wisdom while adapting to modern realities.”
+          </p>
+        </div>
+
+        <!-- 5 Sentence Inputs -->
+        <div class="space-y-4" id="act1-inputs">
+          <div>
+            <label for="act1-s1" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 1:</label>
+            <input id="act1-s1" type="text" placeholder="Write your first complete sentence about Video 1..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act1-s2" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 2:</label>
+            <input id="act1-s2" type="text" placeholder="Write your second complete sentence about Video 1..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act1-s3" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 3:</label>
+            <input id="act1-s3" type="text" placeholder="Write your third complete sentence about Video 1..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act1-s4" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 4:</label>
+            <input id="act1-s4" type="text" placeholder="Write your fourth complete sentence about Video 1..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act1-s5" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 5:</label>
+            <input id="act1-s5" type="text" placeholder="Write your fifth complete sentence about Video 1..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-1" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <!-- Activity Controls & Navigation -->
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(0)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-1" onclick="checkActivity1()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(2)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 2: SUMMARIZING                                   -->
+    <!-- ========================================================= -->
+    <section id="section-2" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 2 of 11 • Visual &amp; Story Summarizing
+          </span>
+          <span id="status-badge-2" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 2: Summarizing
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          <strong>Read the story. Tell Mr. Rocha what it is about.</strong> Observe the image carefully and <strong>write three sentences about the image</strong>.
+        </p>
+
+        <!-- Image2 full width -->
+        <div class="media-frame shadow-md mb-5">
+          <img src="Image2.jpg" data-base="Image2" alt="Story and Cultural Scene for Summarizing" onerror="handleImageFallback(this)" />
+        </div>
+
+        <!-- C1 Sample Sentence -->
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border-l-4 border-amber-500 mb-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1">
+            CEFR C1 Level Sample Sentence
+          </p>
+          <p class="text-sm sm:text-base italic text-stone-800 dark:text-stone-200">
+            “Set against the sweeping golden horizon of the East African savannah, the narrative <strong>poignantly</strong> captures how communal solidarity and <strong>unwavering</strong> resilience sustain generations through adversity.”
+          </p>
+        </div>
+
+        <div class="space-y-4" id="act2-inputs">
+          <div>
+            <label for="act2-s1" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 1 (What the story/image portrays):</label>
+            <input id="act2-s1" type="text" placeholder="Write sentence 1 about the story and Image 2..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act2-s2" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 2 (Key details &amp; actions):</label>
+            <input id="act2-s2" type="text" placeholder="Write sentence 2 about the story and Image 2..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+          <div>
+            <label for="act2-s3" class="block text-sm font-bold text-stone-800 dark:text-amber-100 mb-1">Sentence 3 (Overall message or theme):</label>
+            <input id="act2-s3" type="text" placeholder="Write sentence 3 about the story and Image 2..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white" />
+          </div>
+        </div>
+
+        <div id="feedback-2" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(1)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-2" onclick="checkActivity2()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(3)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 3: LANGUAGE IN USE (16-Line B2 Dialogue)         -->
+    <!-- ========================================================= -->
+    <section id="section-3" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 3 of 11 • CEFR B2 Dialogue
+          </span>
+          <span id="status-badge-3" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 3: Language in Use
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          Read the 16-line B2-level conversation between two high school boys discussing the adverbs they learned in <strong>Mr. Rocha’s class</strong>. Select <strong>Person B’s</strong> response from each dropdown. Responses you already selected will be crossed out in the other dropdowns.
+        </p>
+
+        <!-- Image3 full fit -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image3.jpg" data-base="Image3" alt="High School Students Discussing Adverbs" onerror="handleImageFallback(this)" />
+        </div>
+
+        <div id="dialogue-container" class="space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-3" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(2)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-3" onclick="checkActivity3()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(4)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 4: GRAMMAR (Adverbs Explanation & 20 Sentences)  -->
+    <!-- ========================================================= -->
+    <section id="section-4" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 4 of 11 • Grammar &amp; Masai History
+          </span>
+          <span id="status-badge-4" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-3">
+          Activity 4: Grammar — Mastering English Adverbs
+        </h2>
+
+        <!-- Complete Explanation of Adverbs -->
+        <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/90 dark:bg-[#2D211D] border border-amber-300 dark:border-stone-700 mb-6 space-y-4">
+          <h3 class="font-display text-lg font-extrabold text-orange-900 dark:text-amber-300">
+            📘 Complete Guide: What Are Adverbs and How Do We Use Them?
+          </h3>
+          <p class="text-sm sm:text-base text-stone-800 dark:text-stone-200 leading-relaxed">
+            An <strong>adverb</strong> is a versatile part of speech that modifies or gives more information about a <strong>verb</strong>, an <strong>adjective</strong>, another <strong>adverb</strong>, or even an <strong>entire clause/sentence</strong>. Adverbs clarify <em>how, when, where, how often,</em> or <em>to what degree</em> an action occurs.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">1. Adverbs of Manner (How?)</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Describe how an action is performed; often end in <em>-ly</em>.</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Example: Maasai artisans <strong>skillfully</strong> weave intricate beadwork necklaces.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">2. Adverbs of Frequency (How often?)</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Placed before the main verb (or after <em>to be</em>).</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Example: Elders <strong>frequently</strong> gather beneath acacia trees to share oral history.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">3. Adverbs of Time &amp; Place (When? Where?)</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Usually placed at the end or beginning of a clause.</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Example: <strong>Centuries ago</strong>, pastoralists migrated <strong>southward</strong> into the Great Rift Valley.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">4. Adverbs of Degree (How much?)</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Intensify adjectives or other adverbs (<em>extremely, remarkably, deeply</em>).</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Example: Cattle are <strong>extremely</strong> valuable in traditional Maasai society.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">5. Sentence &amp; Conjunctive Adverbs</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Connect ideas or express attitude (<em>historically, nevertheless, consequently</em>).</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Example: <strong>Historically</strong>, morans protected the enkang; <strong>today</strong>, many also pursue university degrees.</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-700">
+              <p class="font-bold text-orange-700 dark:text-amber-400">6. Adverb Placement Rules</p>
+              <p class="text-xs text-stone-600 dark:text-stone-300 mb-1">Never split a verb from its direct object with an adverb of manner.</p>
+              <p class="italic text-stone-800 dark:text-stone-200">Correct: Warriors guarded the cattle <strong>vigilantly</strong>. (Not: <s>guarded vigilantly the cattle</s>)</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-display text-lg font-bold text-stone-900 dark:text-amber-100 mb-3">
+          Exercise: Complete each of the 20 sentences about Masai culture and history by selecting the best adverb.
+        </h3>
+
+        <div id="grammar-questions-container" class="space-y-3.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-4" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(3)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-4" onclick="checkActivity4()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(5)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 5: LISTENING (Audio1 - Audio8 + Image6)          -->
+    <!-- ========================================================= -->
+    <section id="section-5" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 5 of 11 • Audio Dictation
+          </span>
+          <span id="status-badge-5" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 5: Listening
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          <strong>Listen and write.</strong> Play each audio track (Audio 1 through Audio 8) and type the complete sentence accurately on the lines below.
+        </p>
+
+        <!-- Image6 full fit -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image6.jpg" data-base="Image6" alt="Listening Activity Illustration" onerror="handleImageFallback(this)" />
+        </div>
+
+        <div id="listening-container" class="space-y-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-5" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(4)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-5" onclick="checkActivity5()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(6)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 6: BRAIN-BREAK (28-Piece Puzzle of Image5)       -->
+    <!-- ========================================================= -->
+    <section id="section-6" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200">
+            Activity 6 of 11 • Brain-Break Puzzle
+          </span>
+          <span id="status-badge-6" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 6: Brain-Break — 28-Piece Savannah Puzzle
+        </h2>
+        <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 mb-4">
+          Reconstruct <strong>Image 5</strong> by dragging and dropping (or tapping two tiles to swap on touchscreens) the 28 unnumbered puzzle squares into the target board!
+        </p>
+
+        <!-- Timer & Do Again Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700 mb-6">
+          <div class="flex items-center gap-4">
+            <div class="px-4 py-2 rounded-xl bg-white dark:bg-[#211815] border border-amber-300 dark:border-stone-600 font-mono text-lg font-extrabold text-orange-700 dark:text-amber-300">
+              ⏱️ <span id="puzzleTimer">00:00</span>
+            </div>
+            <div class="text-sm font-bold text-stone-700 dark:text-stone-200">
+              Correct Tiles: <span id="puzzleCorrectCount" class="text-emerald-600 dark:text-emerald-400">0</span> / 28
+            </div>
+          </div>
+
+          <button type="button" id="puzzleResetBtn" onclick="resetPuzzle()"
+            class="px-4 py-2 rounded-xl font-bold text-sm bg-amber-600 hover:bg-amber-700 text-white shadow transition">
+            🔄 Do Again
+          </button>
+        </div>
+
+        <!-- Puzzle Workspace: Target Canvas + Reference Image5 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- 7x4 = 28 Squares Interactive Puzzle Canvas -->
+          <div class="lg:col-span-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2">
+              Puzzle Canvas (Drag &amp; Drop or Tap-Swap Tiles)
+            </p>
+            <div id="puzzleBoard" class="grid grid-cols-7 gap-0.5 p-1.5 rounded-xl bg-stone-800 dark:bg-stone-950 border-2 border-amber-500 shadow-inner">
+              <!-- 28 unnumbered slots rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Target Image5 Reference -->
+          <div class="lg:col-span-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-2">
+              Target Image Reference (Image 5)
+            </p>
+            <div class="media-frame shadow">
+              <img id="puzzleRefImage" src="Image5.jpg" data-base="Image5" alt="Target Image 5 Reference" onerror="handleImageFallback(this)" />
+            </div>
+          </div>
+        </div>
+
+        <div id="feedback-6" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(5)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-6" onclick="checkActivity6()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(7)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 7: READING COMPREHENSION (Audio9 + Image5)       -->
+    <!-- ========================================================= -->
+    <section id="section-7" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 7 of 11 • Reading &amp; Listening
+          </span>
+          <span id="status-badge-7" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 7: Reading Comprehension — Masai Culture
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          <strong>Listen and read. Select the correct answer.</strong>
+        </p>
+
+        <!-- Audio9 Player -->
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-300 dark:border-stone-700 mb-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-orange-800 dark:text-amber-300 mb-2">
+            🎧 Audio 9: Masai Culture Reading Narration
+          </p>
+          <audio controls class="w-full">
+            <source src="Audio9.mp3" type="audio/mpeg" />
+            <source src="Audio9.wav" type="audio/wav" />
+            <source src="Audio9.m4a" type="audio/mp4" />
+            Your browser does not support the audio element. Ensure <code>Audio9.mp3</code> is in the same folder.
+          </audio>
+        </div>
+
+        <!-- Image5 full fit -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image5.jpg" data-base="Image5" alt="Masai Culture Illustration" onerror="handleImageFallback(this)" />
+        </div>
+
+        <!-- Full Reading Passage -->
+        <article class="p-5 sm:p-7 rounded-2xl bg-amber-50/60 dark:bg-[#2A1F1B] border border-amber-200 dark:border-stone-700 space-y-4 text-stone-800 dark:text-stone-200 leading-relaxed text-base mb-8">
+          <h3 class="font-display text-xl font-extrabold text-orange-900 dark:text-amber-300">
+            Masai Culture
+          </h3>
+          <p>
+            The Masai (Maasai) are a well-known ethnic group that lives mainly in Kenya and Tanzania in East Africa. They are famous for their colorful clothing, strong traditions, and close relationship with cattle. For centuries, the Maasai have lived as semi-nomadic pastoralists, moving from place to place in search of water and grazing land for their animals. Cattle are extremely important in Maasai culture because they provide food, wealth, and social status.
+          </p>
+          <p>
+            Traditionally, the Maasai live in villages called enkangs, which are surrounded by fences made of thorny branches to protect people and animals from predators. The houses are usually built by women using mud, sticks, and cow dung. Family and community play a central role in Maasai life, and people often work together to solve problems and celebrate important events.
+          </p>
+          <p>
+            One of the most distinctive features of Maasai culture is their clothing. Many Maasai wear bright red garments known as shúkàs. Red is a symbol of bravery and is also believed to help protect people and livestock. The Maasai are also known for their beautiful beadwork. Different colors and patterns can represent age, social status, or important life events.
+          </p>
+          <p>
+            The Maasai have a rich tradition of oral storytelling. Elders teach younger generations about history, values, and survival skills through stories and songs. Respect for elders is highly valued because they are considered sources of wisdom and experience.
+          </p>
+          <p>
+            For many years, young Maasai men became warriors known as morans. Warrior training emphasized courage, responsibility, and protection of the community. Today, education has become increasingly important, and many Maasai children attend school while still maintaining their cultural traditions.
+          </p>
+          <p>
+            Modern life has brought challenges to Maasai communities. Population growth, climate change, land development, and tourism have affected traditional ways of life. Droughts can reduce the availability of water and grass for livestock. Despite these challenges, many Maasai people work to preserve their language, customs, and cultural identity while adapting to changing conditions.
+          </p>
+          <p>
+            The Maasai are an example of how a community can honor its traditions while embracing new opportunities. Their culture continues to inspire people around the world because of its strong sense of community, resilience, and respect for heritage.
+          </p>
+        </article>
+
+        <!-- 6 Multiple-Choice Questions -->
+        <div id="reading-questions-container" class="space-y-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-7" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(6)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-7" onclick="checkActivity7()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(8)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 8: SYNTAX (10 Shuffled B2 Sentences + Audio)     -->
+    <!-- ========================================================= -->
+    <section id="section-8" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 8 of 11 • CEFR B2 Syntax Builder
+          </span>
+          <span id="status-badge-8" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 8: Syntax — Word Order &amp; Adverb Placement
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-6">
+          Drag and drop (or tap) the shuffled word tiles into the shiny blue answer zone to build 10 grammatically accurate B2 sentences about Maasai culture. Click <strong>🔊 Listen</strong> on any item to hear the complete sentence read aloud.
+        </p>
+
+        <div id="syntax-container" class="space-y-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-8" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(7)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-8" onclick="checkActivity8()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(9)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 9: LITERATURE CONFLICT IN EXPOSITION (Image20)   -->
+    <!-- ========================================================= -->
+    <section id="section-9" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 9 of 11 • Literature Analysis
+          </span>
+          <span id="status-badge-9" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 9: Literature — Conflict in Exposition
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          In the exposition of this story, a young warrior named <strong>Temas</strong> is about to face a crucial test of adulthood in Masai culture—killing a lion. What conflicts emerge as Temas prepares for this pivotal moment?
+        </p>
+
+        <!-- Image20 full width -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image20.jpg" data-base="Image20" alt="Literature Passage: Temas and Medoto Exposition" onerror="handleImageFallback(this)" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700 mb-5">
+          <h3 class="font-display text-lg font-extrabold text-orange-900 dark:text-amber-300">Close Read</h3>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label for="act9-q1" class="block text-sm sm:text-base font-bold text-stone-800 dark:text-amber-100 mb-1.5">
+              1. Review the boxed detail. What does it tell you about the building conflict between Temas and Medoto?
+            </label>
+            <textarea id="act9-q1" rows="3" placeholder="Explain what the boxed detail reveals about Temas and Medoto's rivalry..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white"></textarea>
+          </div>
+
+          <div>
+            <label for="act9-q2" class="block text-sm sm:text-base font-bold text-stone-800 dark:text-amber-100 mb-1.5">
+              2. In addition to his conflict with Medoto, what internal conflict is plaguing Temas?
+            </label>
+            <textarea id="act9-q2" rows="3" placeholder="Describe the internal fear or struggle Temas faces..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white"></textarea>
+          </div>
+        </div>
+
+        <div id="feedback-9" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(8)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-9" onclick="checkActivity9()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(10)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 10: LITERATURE CONFLICT AT CLIMAX (Image21)      -->
+    <!-- ========================================================= -->
+    <section id="section-10" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 10 of 11 • Literature Analysis
+          </span>
+          <span id="status-badge-10" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 10: Literature — Conflict at Climax
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          Later, Temas learns that his rival is actually a friend. Find out how the conflict between <strong>Temas</strong> and <strong>Medoto</strong> changes at the story’s climax.
+        </p>
+
+        <!-- Image21 full width -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image21.jpg" data-base="Image21" alt="Literature Passage: Temas and Medoto Climax" onerror="handleImageFallback(this)" />
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700 mb-5">
+          <h3 class="font-display text-lg font-extrabold text-orange-900 dark:text-amber-300">Close Read</h3>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label for="act10-q1" class="block text-sm sm:text-base font-bold text-stone-800 dark:text-amber-100 mb-1.5">
+              1. How has the conflict between Temas and Medoto changed? Support your answer with evidence.
+            </label>
+            <textarea id="act10-q1" rows="3" placeholder="Explain how their relationship transforms with evidence from the passage..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white"></textarea>
+          </div>
+
+          <div>
+            <label for="act10-q2" class="block text-sm sm:text-base font-bold text-stone-800 dark:text-amber-100 mb-1.5">
+              2. What aspect of Medoto’s and Temas’s conflict still remains unresolved? Explain.
+            </label>
+            <textarea id="act10-q2" rows="3" placeholder="Explain what unresolved tension still stands between them..."
+              class="shiny-blue-box w-full px-4 py-2.5 text-sm sm:text-base bg-white dark:bg-[#181210] text-stone-900 dark:text-white"></textarea>
+          </div>
+        </div>
+
+        <div id="feedback-10" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(9)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-10" onclick="checkActivity10()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="goToSection(11)"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white shadow-md transition">
+            Next Activity →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ACTIVITY 11: SAT VOCABULARY PRACTICE (Image4 + 20 Cloze)  -->
+    <!-- ========================================================= -->
+    <section id="section-11" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-200">
+            Activity 11 of 11 • SAT Vocabulary Cloze
+          </span>
+          <span id="status-badge-11" class="text-xs font-bold px-3 py-1 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">
+            Not Checked
+          </span>
+        </div>
+
+        <h2 class="font-display text-2xl font-extrabold text-stone-900 dark:text-amber-50 mb-2">
+          Activity 11: SAT Vocabulary Practice
+        </h2>
+        <p class="text-base text-stone-700 dark:text-stone-300 mb-4">
+          Select the best SAT vocabulary word from the 5 shuffled choices in each dropdown to complete all 20 sentences accurately.
+        </p>
+
+        <!-- Image4 full width -->
+        <div class="media-frame shadow-md mb-6">
+          <img src="Image4.jpg" data-base="Image4" alt="SAT Vocabulary Practice Visual" onerror="handleImageFallback(this)" />
+        </div>
+
+        <!-- Word Bank Reference Pill List -->
+        <div class="p-4 rounded-xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700 mb-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-orange-800 dark:text-amber-300 mb-2">
+            SAT Target Word Bank (20 Words)
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold text-stone-800 dark:text-stone-200">
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">absolve</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">abstemious</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">abstract</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">abstruse</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">abut</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">abysmal</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">accede</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acclivity</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">accolade</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">accouterments</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">accretion</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">accrue</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acerbity</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acme</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acquiesce</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acquit</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acrid</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acrimony</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">actuate</span>
+            <span class="px-2.5 py-1 rounded-md bg-white dark:bg-[#211815] border border-amber-200 dark:border-stone-600">acumen</span>
+          </div>
+        </div>
+
+        <div id="sat-container" class="space-y-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div id="feedback-11" class="hidden mt-6 p-4 rounded-xl border"></div>
+
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSection(10)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Previous Activity
+          </button>
+
+          <button type="button" id="check-btn-11" onclick="checkActivity11()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow-md transition">
+            ✓ Check Answers
+          </button>
+
+          <button type="button" onclick="submitWorksheet()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-700 hover:to-green-800 text-white shadow-md transition">
+            📊 Submit Worksheet &amp; View Results
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 12: RESULTS DASHBOARD & ANALYTICS                 -->
+    <!-- ========================================================= -->
+    <section id="section-results" class="worksheet-section hidden space-y-6">
+      <div class="rounded-2xl p-6 sm:p-8 bg-white dark:bg-[#211815] border border-amber-200 dark:border-[#47352E] shadow-xl print-card">
+        <!-- Results Header -->
+        <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-amber-200 dark:border-stone-700">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 mb-2">
+              Official Performance Report • Mr. Rocha’s English Class: Adverbs
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-amber-50">
+              Student Assessment &amp; Analytics Dashboard
+            </h2>
+            <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 mt-1">
+              <strong>Student:</strong> <span id="res-student-name">Student</span> &nbsp;|&nbsp;
+              <strong>Date:</strong> <span id="res-student-date">Not Selected</span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 no-print">
+            <button type="button" onclick="printResults()"
+              class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white shadow-md transition flex items-center gap-2">
+              <span>🖨️</span>
+              <span>Print Results</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Overall Score Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-yellow-500 text-white shadow-md print-card">
+            <p class="text-xs font-extrabold uppercase tracking-wider opacity-90">Overall Score</p>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span id="res-overall-pct" class="text-4xl sm:text-5xl font-extrabold">0%</span>
+              <span id="res-letter-grade" class="text-xl font-bold px-2.5 py-0.5 rounded-lg bg-black/20">N/A</span>
+            </div>
+            <p id="res-points-summary" class="text-xs sm:text-sm font-medium mt-2 opacity-95">0 / 0 total points earned</p>
+          </div>
+
+          <div class="md:col-span-2 p-5 rounded-2xl bg-amber-50 dark:bg-[#2D211D] border border-amber-200 dark:border-stone-700 print-card">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-orange-800 dark:text-amber-300 mb-1">
+              Mr. Rocha’s Personalized Feedback
+            </p>
+            <p id="res-teacher-feedback" class="text-sm sm:text-base text-stone-800 dark:text-stone-200 leading-relaxed">
+              Complete activities to receive customized feedback!
+            </p>
+          </div>
+        </div>
+
+        <!-- Colorful Graphs, Charts & Horizontal Bars -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-6">
+          <!-- Colorful Bar Chart of All 11 Activities -->
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-stone-50 dark:bg-[#1A1310] border border-amber-200 dark:border-stone-700 print-card">
+            <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-amber-100 mb-3">
+              📊 Activity Performance Bar Chart (Activities 1–11)
+            </h3>
+            <div class="w-full overflow-x-auto">
+              <canvas id="activityBarChart" width="600" height="290" class="w-full h-auto"></canvas>
+            </div>
+          </div>
+
+          <!-- Colorful Donut Chart + Skill Domain Horizontal Progress Bars -->
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-stone-50 dark:bg-[#1A1310] border border-amber-200 dark:border-stone-700 flex flex-col justify-between print-card">
+            <div>
+              <h3 class="font-display text-base font-extrabold text-stone-900 dark:text-amber-100 mb-3">
+                🍩 Completion &amp; Mastery Breakdown
+              </h3>
+              <div class="flex items-center justify-center">
+                <canvas id="masteryDonutChart" width="240" height="210" class="max-w-full h-auto"></canvas>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-stone-200 dark:border-stone-700 space-y-2.5" id="skill-bars-container">
+              <!-- Populated dynamically with colorful horizontal bars -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity-by-Activity Breakdown Table -->
+        <div class="my-6">
+          <h3 class="font-display text-lg font-extrabold text-stone-900 dark:text-amber-100 mb-3">
+            📋 Detailed Breakdown by Activity
+          </h3>
+          <div class="overflow-x-auto rounded-xl border border-amber-200 dark:border-stone-700">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-amber-100/80 dark:bg-[#2D211D] text-stone-900 dark:text-amber-200">
+                  <th class="p-3 font-extrabold">Activity</th>
+                  <th class="p-3 font-extrabold">Skill Focus</th>
+                  <th class="p-3 font-extrabold">Status</th>
+                  <th class="p-3 font-extrabold">Score</th>
+                  <th class="p-3 font-extrabold">Visual Progress</th>
+                </tr>
+              </thead>
+              <tbody id="res-activity-table" class="divide-y divide-amber-100 dark:divide-stone-800">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 8 Specific Recommendations -->
+        <div class="my-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-emerald-50 dark:from-[#2A1F1B] dark:via-[#241A16] dark:to-[#1B2620] border border-amber-300 dark:border-stone-700 print-card">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-orange-900 dark:text-amber-300 mb-1">
+            🎯 8 Specific Recommendations Based on Your Results
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mb-4">
+            Tailored study steps generated from your activity scores and responses:
+          </p>
+          <ol id="res-recommendations-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 list-decimal list-inside text-sm text-stone-800 dark:text-stone-200">
+            <!-- 8 recommendations populated dynamically -->
+          </ol>
+        </div>
+
+        <!-- Footer Navigation in Results -->
+        <div class="mt-8 pt-4 border-t border-amber-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3 no-print">
+          <button type="button" onclick="goToSection(11)"
+            class="px-4 py-2.5 rounded-xl font-bold text-sm border border-stone-300 dark:border-stone-600 bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700 transition">
+            ← Back to Activity 11
+          </button>
+
+          <button type="button" onclick="printResults()"
+            class="px-6 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition">
+            🖨️ Print Results from Top of Page
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom African Geometric Accent Strip -->
+  <div class="african-pattern-bar no-print mt-auto"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC & DATA                                   -->
+  <!-- ========================================================= -->
+  <script>
+    /* ============================================================
+       1. GLOBAL STATE & MEDIA FALLBACK HANDLING
+       ============================================================ */
+    const state = {
+      currentSection: 0,
+      checked: {
+        1: false, 2: false, 3: false, 4: false, 5: false, 6: false,
+        7: false, 8: false, 9: false, 10: false, 11: false
+      },
+      scores: {
+        1: { earned: 0, max: 5, label: "Activity 1: Video Summary", skill: "Writing & Summarizing" },
+        2: { earned: 0, max: 3, label: "Activity 2: Summarizing", skill: "Visual Summarizing" },
+        3: { earned: 0, max: 8, label: "Activity 3: Language in Use", skill: "B2 Dialogue & Pragmatics" },
+        4: { earned: 0, max: 20, label: "Activity 4: Grammar", skill: "Adverb Grammar" },
+        5: { earned: 0, max: 8, label: "Activity 5: Listening", skill: "Audio Dictation" },
+        6: { earned: 0, max: 28, label: "Activity 6: Brain-Break", skill: "Spatial Focus" },
+        7: { earned: 0, max: 6, label: "Activity 7: Reading Comp.", skill: "Reading Comprehension" },
+        8: { earned: 0, max: 10, label: "Activity 8: Syntax", skill: "B2 Syntax & Word Order" },
+        9: { earned: 0, max: 2, label: "Activity 9: Lit. Exposition", skill: "Literary Analysis" },
+        10: { earned: 0, max: 2, label: "Activity 10: Lit. Climax", skill: "Literary Analysis" },
+        11: { earned: 0, max: 20, label: "Activity 11: SAT Vocab", skill: "SAT Vocabulary" }
+      }
+    };
+
+    // Image extension fallback helper so local Image1..Image21 load regardless of .jpg/.png/.jpeg/.webp
+    const fallbackExts = ['.png', '.jpeg', '.webp', '.JPG', '.PNG'];
+    function handleImageFallback(imgEl) {
+      const base = imgEl.getAttribute('data-base');
+      let attempt = parseInt(imgEl.getAttribute('data-attempt') || '0', 10);
+      if (attempt < fallbackExts.length) {
+        imgEl.setAttribute('data-attempt', String(attempt + 1));
+        imgEl.src = base + fallbackExts[attempt];
+      } else {
+        // Clean SVG cultural fallback if local file is missing during preview
+        imgEl.onerror = null;
+        imgEl.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C2410C"/>
+                <stop offset="50%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#15803D"/>
+              </linearGradient>
+            </defs>
+            <rect width="900" height="360" fill="url(#g)"/>
+            <circle cx="720" cy="95" r="55" fill="#FDE68A" opacity="0.85"/>
+            <path d="M0 290 Q220 240 450 285 T900 270 L900 360 L0 360 Z" fill="#291D18"/>
+            <text x="450" y="170" font-family="sans-serif" font-size="28" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${base} — Mr. Rocha’s English Class</text>
+            <text x="450" y="210" font-family="sans-serif" font-size="16" fill="#FEF3C7" text-anchor="middle">Place ${base}.jpg or ${base}.png in the same folder as this HTML file</text>
+          </svg>`
+        );
+      }
+    }
+
+    /* ============================================================
+       2. DARK / LIGHT MODE TOGGLE
+       ============================================================ */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      if (state.currentSection === 12) {
+        renderCharts();
+      }
+    }
+
+    /* ============================================================
+       3. NAVIGATION & SCROLL TO TOP
+       ============================================================ */
+    const sectionTitles = [
+      "Introduction",
+      "Activity 1: Video Summary",
+      "Activity 2: Summarizing",
+      "Activity 3: Language in Use",
+      "Activity 4: Grammar",
+      "Activity 5: Listening",
+      "Activity 6: Brain-Break",
+      "Activity 7: Reading Comprehension",
+      "Activity 8: Syntax",
+      "Activity 9: Literature Exposition",
+      "Activity 10: Literature Climax",
+      "Activity 11: SAT Vocabulary",
+      "Results Dashboard"
+    ];
+
+    function goToSection(index) {
+      state.currentSection = index;
+      document.querySelectorAll('.worksheet-section').forEach(sec => sec.classList.add('hidden'));
+
+      if (index === 12) {
+        document.getElementById('section-results').classList.remove('hidden');
+      } else {
+        document.getElementById(`section-${index}`).classList.remove('hidden');
+      }
+
+      updateProgressUI();
+      // MANDATORY: Whenever advancing or going back, scroll to the very top of the page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressUI() {
+      const idx = state.currentSection;
+      const pct = Math.round(((idx + 1) / 13) * 100);
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('progressLabel').textContent = `${sectionTitles[idx]} (${idx + 1} of 13)`;
+
+      const checkedTotal = Object.values(state.checked).filter(Boolean).length;
+      document.getElementById('checkedCountLabel').textContent = `${checkedTotal} / 11 Activities Checked`;
+
+      // Update Nav Pills
+      for (let i = 0; i <= 12; i++) {
+        const pill = document.getElementById(`nav-pill-${i}`);
+        if (!pill) continue;
+        pill.className = "nav-pill shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ";
+        if (i === idx) {
+          pill.className += "bg-orange-600 text-white shadow";
+        } else if (i >= 1 && i <= 11 && state.checked[i]) {
+          pill.className += "bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 border border-emerald-400";
+        } else {
+          pill.className += "bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-amber-100 dark:hover:bg-stone-700";
+        }
+      }
+    }
+
+    function markActivityChecked(actNum, passed) {
+      state.checked[actNum] = true;
+      const btn = document.getElementById(`check-btn-${actNum}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "🔒 Answers Checked & Locked";
+        btn.className = "px-6 py-2.5 rounded-xl font-bold text-sm bg-stone-500 text-white cursor-not-allowed opacity-85";
+      }
+      const badge = document.getElementById(`status-badge-${actNum}`);
+      if (badge) {
+        const sc = state.scores[actNum];
+        badge.textContent = `Checked: ${sc.earned} / ${sc.max}`;
+        badge.className = passed
+          ? "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200"
+          : "text-xs font-bold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-200";
+      }
+      updateProgressUI();
+    }
+
+    /* ============================================================
+       4. ACTIVITY 1 & 2 GRADING (Sentence & Adverb Check)
+       ============================================================ */
+    const commonAdverbs = [
+      "quickly","slowly","carefully","clearly","deeply","traditionally","skillfully","vividly",
+      "remarkably","harmoniously","eloquently","proudly","bravely","respectfully","constantly",
+      "consistently","effectively","successfully","attentively","collaboratively","accurately",
+      "thoughtfully","frequently","rarely","always","never","often","usually","extremely","very",
+      "historically","culturally","peacefully","strongly","actively","together","well","fast"
+    ];
+
+    function hasAdverbOrLy(sentence) {
+      const words = sentence.toLowerCase().replace(/[^a-z\s-]/g, '').split(/\s+/);
+      return words.some(w => (w.length > 4 && w.endsWith('ly')) || commonAdverbs.includes(w));
+    }
+
+    function checkActivity1() {
+      if (state.checked[1]) return;
+      let earned = 0;
+      let adverbUsedCount = 0;
+
+      for (let i = 1; i <= 5; i++) {
+        const inp = document.getElementById(`act1-s${i}`);
+        const val = inp.value.trim();
+        const wordCount = val.split(/\s+/).filter(Boolean).length;
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+
+        if (wordCount >= 5) {
+          earned++;
+          inp.classList.add('answer-correct');
+          if (hasAdverbOrLy(val)) adverbUsedCount++;
+        } else {
+          inp.classList.add('answer-incorrect');
+        }
+      }
+
+      state.scores[1].earned = earned;
+      const fb = document.getElementById('feedback-1');
+      fb.classList.remove('hidden');
+      fb.className = earned >= 4
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+
+      fb.innerHTML = `
+        <p class="font-bold text-base mb-1">Activity 1 Result: ${earned} / 5 Complete Sentences Recorded</p>
+        <p>You included identifiable adverbs in <strong>${adverbUsedCount}</strong> of your sentences. Green borders indicate complete sentences (5+ words); red borders indicate incomplete or missing sentences. Answers are now locked.</p>
+      `;
+      markActivityChecked(1, earned >= 4);
+    }
+
+    function checkActivity2() {
+      if (state.checked[2]) return;
+      let earned = 0;
+      let adverbUsedCount = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        const inp = document.getElementById(`act2-s${i}`);
+        const val = inp.value.trim();
+        const wordCount = val.split(/\s+/).filter(Boolean).length;
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+
+        if (wordCount >= 5) {
+          earned++;
+          inp.classList.add('answer-correct');
+          if (hasAdverbOrLy(val)) adverbUsedCount++;
+        } else {
+          inp.classList.add('answer-incorrect');
+        }
+      }
+
+      state.scores[2].earned = earned;
+      const fb = document.getElementById('feedback-2');
+      fb.classList.remove('hidden');
+      fb.className = earned === 3
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+
+      fb.innerHTML = `
+        <p class="font-bold text-base mb-1">Activity 2 Result: ${earned} / 3 Complete Summary Sentences</p>
+        <p>Adverbs detected in <strong>${adverbUsedCount}</strong> sentence(s). Strong summaries concisely capture who, what, and why using descriptive adverbs. Answers are now locked.</p>
+      `;
+      markActivityChecked(2, earned >= 2);
+    }
+
+    /* ============================================================
+       5. ACTIVITY 3: 16-LINE B2 DIALOGUE WITH DYNAMIC CROSS-OUT
+       ============================================================ */
+    const dialogueExchanges = [
+      {
+        id: 0,
+        a: "Hey Malik, did you finish taking notes on Mr. Rocha’s adverb lesson before the bell rang?",
+        b: "Barely! I wrote as rapidly as I could while he was explaining how adverbs modify verbs and adjectives."
+      },
+      {
+        id: 1,
+        a: "Wait—why did Mr. Rocha say we shouldn’t put an adverb of manner between a verb and its direct object?",
+        b: "Because in English syntax, saying 'she sang beautifully the song' sounds unnatural compared to 'she sang the song beautifully.'"
+      },
+      {
+        id: 2,
+        a: "That makes total sense. What about adverbs of frequency like 'seldom' or 'frequently'—where do those usually go?",
+        b: "They normally go right before the main verb, unless the main verb is a form of 'to be,' in which case they follow it."
+      },
+      {
+        id: 3,
+        a: "Got it! So in our Maasai culture essay, I can write 'Elders frequently share oral histories with the youth'?",
+        b: "Exactly! That placement is spot-on, and it makes your historical description flow much more smoothly."
+      },
+      {
+        id: 4,
+        a: "What if I want to emphasize an entire sentence at the beginning of a paragraph, like 'Historically' or 'Remarkably'?",
+        b: "Mr. Rocha called those sentence adverbs; you just place them at the start of the clause and follow them with a comma."
+      },
+      {
+        id: 5,
+        a: "Did you catch the difference between 'hard' and 'hardly' that he put on the whiteboard?",
+        b: "Yes! 'Hard' means working with great effort, whereas 'hardly' means almost not at all—mixing them up completely changes the meaning."
+      },
+      {
+        id: 6,
+        a: "Whoa, good thing I asked! How are you planning to study for Friday’s grammar quiz?",
+        b: "I’m going to review my flashcards thoroughly tonight and practice rewriting ten plain sentences using vivid adverbs."
+      },
+      {
+        id: 7,
+        a: "Mind if I join you in the library after soccer practice so we can quiz each other?",
+        b: "Not at all—meet me at the back table at four o'clock, and we’ll master every rule before Friday!"
+      }
+    ];
+
+    let shuffledBOptions = [];
+
+    function initActivity3() {
+      const container = document.getElementById('dialogue-container');
+      shuffledBOptions = dialogueExchanges
+        .map(item => ({ id: item.id, text: item.b }))
+        .sort(() => Math.random() - 0.5);
+
+      container.innerHTML = dialogueExchanges.map((ex, idx) => `
+        <div class="p-4 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200/80 dark:border-stone-700 space-y-3">
+          <!-- Line ${idx * 2 + 1}: Person A -->
+          <div class="flex items-start gap-3">
+            <span class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-orange-600 text-white">
+              Line ${idx * 2 + 1} • Person A (Juma)
+            </span>
+            <p class="text-sm sm:text-base font-medium text-stone-900 dark:text-stone-100">${ex.a}</p>
+          </div>
+
+          <!-- Line ${idx * 2 + 2}: Person B Dropdown -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 pl-0 sm:pl-6">
+            <label for="act3-sel-${idx}" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-700 text-white w-fit">
+              Line ${idx * 2 + 2} • Person B (Malik)
+            </label>
+            <select id="act3-sel-${idx}" onchange="updateDialogueCrossOut()"
+              class="shiny-blue-box w-full px-3 py-2 text-sm bg-white dark:bg-[#181210] text-stone-900 dark:text-white">
+              <option value="">-- Select Person B's response --</option>
+              ${shuffledBOptions.map(opt => `<option value="${opt.id}" data-raw="${opt.text.replace(/"/g, '&quot;')}">${opt.text}</option>`).join('')}
+            </select>
+          </div>
+          <div id="act3-ans-${idx}" class="hidden text-xs font-semibold pl-0 sm:pl-6"></div>
+        </div>
+      `).join('');
+    }
+
+    // Cross out already selected responses in all other dropdowns
+    function updateDialogueCrossOut() {
+      const chosenIds = new Set();
+      for (let i = 0; i < 8; i++) {
+        const val = document.getElementById(`act3-sel-${i}`).value;
+        if (val !== "") chosenIds.add(val);
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const sel = document.getElementById(`act3-sel-${i}`);
+        const currentVal = sel.value;
+        Array.from(sel.options).forEach(opt => {
+          if (opt.value === "") return;
+          const raw = opt.getAttribute('data-raw');
+          if (chosenIds.has(opt.value) && opt.value !== currentVal) {
+            // Cross out using Unicode combining strikethrough + visual label for cross-browser <option> support
+            const struck = raw.split('').map(ch => ch + '\u0336').join('');
+            opt.textContent = `✕ [USED] ${struck}`;
+            opt.style.textDecoration = "line-through";
+            opt.style.color = "#9CA3AF";
+          } else {
+            opt.textContent = raw;
+            opt.style.textDecoration = "none";
+            opt.style.color = "";
+          }
+        });
+      }
+    }
+
+    function checkActivity3() {
+      if (state.checked[3]) return;
+      let earned = 0;
+
+      for (let i = 0; i < 8; i++) {
+        const sel = document.getElementById(`act3-sel-${i}`);
+        const ansBox = document.getElementById(`act3-ans-${i}`);
+        sel.disabled = true;
+        sel.classList.add('locked-input');
+        ansBox.classList.remove('hidden');
+
+        if (sel.value === String(dialogueExchanges[i].id)) {
+          earned++;
+          sel.classList.add('answer-correct');
+          ansBox.className = "text-xs font-bold text-emerald-700 dark:text-emerald-300 pl-0 sm:pl-6";
+          ansBox.textContent = "✓ Correct response!";
+        } else {
+          sel.classList.add('answer-incorrect');
+          ansBox.className = "text-xs font-bold text-red-700 dark:text-red-300 pl-0 sm:pl-6";
+          ansBox.textContent = `✗ Correct response: "${dialogueExchanges[i].b}"`;
+        }
+      }
+
+      state.scores[3].earned = earned;
+      const fb = document.getElementById('feedback-3');
+      fb.classList.remove('hidden');
+      fb.className = earned >= 6
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      fb.innerHTML = `<p class="font-bold text-base">Activity 3 Score: ${earned} / 8 exchanges matched accurately.</p>`;
+      markActivityChecked(3, earned >= 6);
+    }
+
+    /* ============================================================
+       6. ACTIVITY 4: GRAMMAR (20 Sentences on Masai Culture)
+       ============================================================ */
+    const grammarItems = [
+      { before: "1. For centuries, the Maasai have lived", after: "as semi-nomadic pastoralists across Kenya and Tanzania.", ans: "traditionally", opts: ["traditionally", "loudly", "accidentally", "seldom"] },
+      { before: "2. Cattle are", after: "important in Maasai society because they signify wealth and social status.", ans: "extremely", opts: ["extremely", "barely", "monthly", "downward"] },
+      { before: "3. Maasai women", after: "construct sturdy homes using mud, sticks, grass, and cow dung.", ans: "skillfully", opts: ["skillfully", "angrily", "never", "upstairs"] },
+      { before: "4. Villagers surround their enkangs with thorny fences to protect livestock", after: "from nocturnal predators.", ans: "effectively", opts: ["effectively", "yesterday", "lazily", "inside"] },
+      { before: "5. Bright red shúkàs are", after: "worn by Maasai people as a bold symbol of courage and strength.", ans: "proudly", opts: ["proudly", "quietly", "hardly", "backward"] },
+      { before: "6. Maasai artisans", after: "arrange colorful glass beads into geometric patterns representing age and status.", ans: "intricately", opts: ["intricately", "clumsily", "rarely", "tomorrow"] },
+      { before: "7. Respect for elders is", after: "ingrained in Maasai values because elders hold generational wisdom.", ans: "deeply", opts: ["deeply", "loosely", "briefly", "outside"] },
+      { before: "8. During evening gatherings, elders", after: "recount ancient legends and survival lessons through song.", ans: "frequently", opts: ["frequently", "never", "awkwardly", "sideways"] },
+      { before: "9. Young morans trained", after: "to defend their families and herds against dangers on the savannah.", ans: "rigorously", opts: ["rigorously", "carelessly", "seldom", "indoors"] },
+      { before: "10. During a lion hunt, a warrior could", after: "afford to hesitate when facing a charging predator.", ans: "hardly", opts: ["hardly", "joyfully", "loudly", "abroad"] },
+      { before: "11.", after: ", Maasai warriors relied solely on spears and shields to guard their communities.", ans: "Historically", opts: ["Historically", "Quietly", "Softly", "Neatly"] },
+      { before: "12. Today, many Maasai children attend school", after: "while continuing to honor their ancestral customs.", ans: "regularly", opts: ["regularly", "rarely", "blindly", "downhill"] },
+      { before: "13. Severe droughts can", after: "reduce the availability of fresh water and grazing pastures.", ans: "drastically", opts: ["drastically", "gently", "politely", "upward"] },
+      { before: "14. When water grows scarce, pastoralists move", after: "in search of greener grasslands for their cattle.", ans: "southward", opts: ["southward", "quietly", "happily", "daily"] },
+      { before: "15. Community members work", after: "to resolve disputes and celebrate milestones together.", ans: "collaboratively", opts: ["collaboratively", "selfishly", "barely", "yesterday"] },
+      { before: "16. In traditional jumping dances (adumu), young men leap", after: "into the air without letting their heels touch the ground.", ans: "gracefully", opts: ["gracefully", "slowly", "sadly", "seldom"] },
+      { before: "17. Tourism and urban expansion have", after: "altered land use across the Great Rift Valley.", ans: "significantly", opts: ["significantly", "softly", "never", "indoors"] },
+      { before: "18.", after: ", Maasai leaders remain determined to safeguard their Maa language and heritage.", ans: "Nevertheless", opts: ["Nevertheless", "Loudly", "Quickly", "Outside"] },
+      { before: "19. Visitors listen", after: "as Maasai guides explain the medicinal uses of native acacia trees.", ans: "attentively", opts: ["attentively", "rudely", "hardly", "backward"] },
+      { before: "20. The Maasai community", after: "balances respect for timeless heritage with modern educational opportunities.", ans: "harmoniously", opts: ["harmoniously", "bitterly", "rarely", "downstairs"] }
+    ];
+
+    function initActivity4() {
+      const container = document.getElementById('grammar-questions-container');
+      container.innerHTML = grammarItems.map((item, idx) => {
+        const shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+        return `
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200/70 dark:border-stone-700 flex flex-wrap items-center gap-2 text-sm sm:text-base">
+            <span>${item.before}</span>
+            <select id="act4-sel-${idx}" aria-label="Grammar question ${idx + 1}"
+              class="shiny-blue-box px-3 py-1.5 text-sm font-bold bg-white dark:bg-[#181210] text-stone-900 dark:text-white">
+              <option value="">-- select adverb --</option>
+              ${shuffled.map(o => `<option value="${o}">${o}</option>`).join('')}
+            </select>
+            <span>${item.after}</span>
+            <span id="act4-mark-${idx}" class="hidden text-xs font-extrabold ml-auto"></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkActivity4() {
+      if (state.checked[4]) return;
+      let earned = 0;
+
+      grammarItems.forEach((item, idx) => {
+        const sel = document.getElementById(`act4-sel-${idx}`);
+        const mark = document.getElementById(`act4-mark-${idx}`);
+        sel.disabled = true;
+        sel.classList.add('locked-input');
+        mark.classList.remove('hidden');
+
+        if (sel.value === item.ans) {
+          earned++;
+          sel.classList.add('answer-correct');
+          mark.className = "text-xs font-extrabold text-emerald-700 dark:text-emerald-300 ml-auto";
+          mark.textContent = "✓ Correct";
+        } else {
+          sel.classList.add('answer-incorrect');
+          mark.className = "text-xs font-extrabold text-red-700 dark:text-red-300 ml-auto";
+          mark.textContent = `✗ Answer: ${item.ans}`;
+        }
+      });
+
+      state.scores[4].earned = earned;
+      const fb = document.getElementById('feedback-4');
+      fb.classList.remove('hidden');
+      fb.className = earned >= 15
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      fb.innerHTML = `<p class="font-bold text-base">Activity 4 Grammar Score: ${earned} / 20 (${Math.round((earned / 20) * 100)}%)</p>`;
+      markActivityChecked(4, earned >= 15);
+    }
+
+    /* ============================================================
+       7. ACTIVITY 5: LISTENING (Audio1 - Audio8)
+       ============================================================ */
+    const listeningKey = [
+      "The student carefully reviewed his notes before the biology exam, which helped him understand the material more effectively.",
+      "The debate team members spoke confidently during the competition and presented their arguments with strong evidence.",
+      "She consistently completed her assignments on time, earning the respect of both her teachers and classmates.",
+      "The basketball player moved quickly across the court and successfully blocked the opponent’s shot.",
+      "The class listened attentively while the guest speaker discussed the importance of environmental conservation.",
+      "Although the project was challenging, the students worked collaboratively and achieved excellent results.",
+      "The young scientist carefully recorded the data so that the experiment could be accurately repeated later.",
+      "He responded thoughtfully to the question, demonstrating a deep understanding of the novel and its themes."
+    ];
+
+    function initActivity5() {
+      const container = document.getElementById('listening-container');
+      container.innerHTML = listeningKey.map((sentence, idx) => {
+        const num = idx + 1;
+        return `
+          <div class="p-4 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200 dark:border-stone-700 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="font-extrabold text-sm text-orange-800 dark:text-amber-300">🎧 Audio ${num}</span>
+              <audio controls class="w-full sm:w-3/4 h-10">
+                <source src="Audio${num}.mp3" type="audio/mpeg" />
+                <source src="Audio${num}.wav" type="audio/wav" />
+                <source src="Audio${num}.m4a" type="audio/mp4" />
+                Your browser does not support Audio${num}.mp3.
+              </audio>
+            </div>
+            <label for="act5-inp-${idx}" class="block text-xs font-bold text-stone-600 dark:text-stone-300">
+              ${num}. Write the complete sentence you hear (use two lines if necessary):
+            </label>
+            <textarea id="act5-inp-${idx}" rows="2" placeholder="${num}. ____________________________________________________________________________."
+              class="shiny-blue-box w-full px-3.5 py-2 text-sm sm:text-base leading-relaxed bg-white dark:bg-[#181210] text-stone-900 dark:text-white"></textarea>
+            <div id="act5-ans-${idx}" class="hidden text-xs sm:text-sm p-2.5 rounded-lg"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[.,!?;:"()]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function checkActivity5() {
+      if (state.checked[5]) return;
+      let earned = 0;
+
+      listeningKey.forEach((correctText, idx) => {
+        const inp = document.getElementById(`act5-inp-${idx}`);
+        const ansBox = document.getElementById(`act5-ans-${idx}`);
+        inp.disabled = true;
+        inp.classList.add('locked-input');
+        ansBox.classList.remove('hidden');
+
+        const userNorm = normalizeText(inp.value);
+        const keyNorm = normalizeText(correctText);
+
+        // Calculate word match ratio
+        const keyWords = keyNorm.split(' ');
+        const userWords = userNorm.split(' ');
+        let matches = 0;
+        keyWords.forEach((w, i) => {
+          if (userWords[i] === w) matches++;
+        });
+        const accuracy = keyWords.length ? matches / keyWords.length : 0;
+
+        if (userNorm === keyNorm || accuracy >= 0.88) {
+          earned++;
+          inp.classList.add('answer-correct');
+          ansBox.className = "text-xs sm:text-sm p-2.5 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold";
+          ansBox.innerHTML = `✓ <strong>Correct!</strong> Answer Key: "${correctText}"`;
+        } else {
+          inp.classList.add('answer-incorrect');
+          ansBox.className = "text-xs sm:text-sm p-2.5 rounded-lg bg-red-100/80 dark:bg-red-950/60 text-red-900 dark:text-red-200 font-semibold";
+          ansBox.innerHTML = `✗ <strong>Answer Key:</strong> "${correctText}"`;
+        }
+      });
+
+      state.scores[5].earned = earned;
+      const fb = document.getElementById('feedback-5');
+      fb.classList.remove('hidden');
+      fb.className = earned >= 6
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      fb.innerHTML = `<p class="font-bold text-base">Activity 5 Listening Score: ${earned} / 8 sentences accurately transcribed.</p>`;
+      markActivityChecked(5, earned >= 6);
+    }
+
+    /* ============================================================
+       8. ACTIVITY 6: BRAIN-BREAK (28-Piece Puzzle of Image5)
+       ============================================================ */
+    const PUZZLE_COLS = 7;
+    const PUZZLE_ROWS = 4;
+    const PUZZLE_TOTAL = 28;
+    let puzzleOrder = [];
+    let selectedTileIdx = null;
+    let draggedTileIdx = null;
+    let puzzleSeconds = 0;
+    let puzzleTimerInterval = null;
+
+    function startPuzzleTimer() {
+      clearInterval(puzzleTimerInterval);
+      puzzleSeconds = 0;
+      updateTimerDisplay();
+      puzzleTimerInterval = setInterval(() => {
+        if (!state.checked[6]) {
+          puzzleSeconds++;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+      const secs = String(puzzleSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('puzzleTimer');
+      if (el) el.textContent = `${mins}:${secs}`;
+    }
+
+    function initPuzzle() {
+      puzzleOrder = Array.from({ length: PUZZLE_TOTAL }, (_, i) => i);
+      // Shuffle pieces
+      for (let i = puzzleOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
+      }
+      selectedTileIdx = null;
+      renderPuzzleBoard();
+      startPuzzleTimer();
+    }
+
+    function resetPuzzle() {
+      if (state.checked[6]) return;
+      initPuzzle();
+    }
+
+    function renderPuzzleBoard() {
+      const board = document.getElementById('puzzleBoard');
+      const refImg = document.getElementById('puzzleRefImage');
+      const imgSrc = refImg ? refImg.src : 'Image5.jpg';
+
+      let correctCount = 0;
+      board.innerHTML = '';
+
+      puzzleOrder.forEach((pieceIndex, slotIndex) => {
+        if (pieceIndex === slotIndex) correctCount++;
+
+        const col = pieceIndex % PUZZLE_COLS;
+        const row = Math.floor(pieceIndex / PUZZLE_COLS);
+        const bgPosX = (col / (PUZZLE_COLS - 1)) * 100;
+        const bgPosY = (row / (PUZZLE_ROWS - 1)) * 100;
+
+        const slot = document.createElement('div');
+        slot.className = 'puzzle-slot rounded-sm';
+        slot.dataset.slot = slotIndex;
+
+        const piece = document.createElement('div');
+        piece.className = 'puzzle-piece' + (selectedTileIdx === slotIndex ? ' selected-piece' : '');
+        piece.draggable = !state.checked[6];
+        piece.style.backgroundImage = `url("${imgSrc}")`;
+        piece.style.backgroundSize = `${PUZZLE_COLS * 100}% ${PUZZLE_ROWS * 100}%`;
+        piece.style.backgroundPosition = `${bgPosX}% ${bgPosY}%`;
+        // Explicitly NO numbers on puzzle pieces
+
+        if (!state.checked[6]) {
+          // Desktop Drag & Drop
+          piece.addEventListener('dragstart', (e) => {
+            draggedTileIdx = slotIndex;
+            e.dataTransfer.effectAllowed = 'move';
+          });
+          slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+          });
+          slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            if (draggedTileIdx !== null && draggedTileIdx !== slotIndex) {
+              swapPuzzleTiles(draggedTileIdx, slotIndex);
+              draggedTileIdx = null;
+            }
+          });
+
+          // Tap / Click Swap (Mobile, Tablet & Desktop friendly)
+          piece.addEventListener('click', () => {
+            if (selectedTileIdx === null) {
+              selectedTileIdx = slotIndex;
+              renderPuzzleBoard();
+            } else if (selectedTileIdx === slotIndex) {
+              selectedTileIdx = null;
+              renderPuzzleBoard();
+            } else {
+              swapPuzzleTiles(selectedTileIdx, slotIndex);
+              selectedTileIdx = null;
+            }
+          });
+        }
+
+        slot.appendChild(piece);
+        board.appendChild(slot);
+      });
+
+      document.getElementById('puzzleCorrectCount').textContent = correctCount;
+    }
+
+    function swapPuzzleTiles(idxA, idxB) {
+      [puzzleOrder[idxA], puzzleOrder[idxB]] = [puzzleOrder[idxB], puzzleOrder[idxA]];
+      renderPuzzleBoard();
+    }
+
+    function checkActivity6() {
+      if (state.checked[6]) return;
+      clearInterval(puzzleTimerInterval);
+      let correctCount = 0;
+      puzzleOrder.forEach((pieceIdx, slotIdx) => {
+        if (pieceIdx === slotIdx) correctCount++;
+      });
+
+      state.scores[6].earned = correctCount;
+      document.getElementById('puzzleResetBtn').disabled = true;
+      document.getElementById('puzzleResetBtn').classList.add('opacity-50', 'cursor-not-allowed');
+
+      const fb = document.getElementById('feedback-6');
+      fb.classList.remove('hidden');
+      fb.className = correctCount === 28
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      fb.innerHTML = `<p class="font-bold text-base">Activity 6 Puzzle Score: ${correctCount} / 28 pieces in exact position (Time: ${document.getElementById('puzzleTimer').textContent}). Puzzle is now locked.</p>`;
+
+      markActivityChecked(6, correctCount >= 20);
+      renderPuzzleBoard();
+    }
+
+    /* ============================================================
+       9. ACTIVITY 7: READING COMPREHENSION (1-C, 2-A, 3-B, 4-B, 5-C, 6-B)
+       ============================================================ */
+    const readingQuestions = [
+      {
+        q: "1. Why are cattle important in Maasai culture?",
+        ans: "C",
+        opts: {
+          A: "They help build houses.",
+          B: "They are mainly used for transportation.",
+          C: "They provide food, wealth, and social status.",
+          D: "They are kept only for religious ceremonies."
+        }
+      },
+      {
+        q: "2. What is one reason Maasai villages are surrounded by thorny fences?",
+        ans: "A",
+        opts: {
+          A: "To keep predators away from people and animals.",
+          B: "To store farming equipment.",
+          C: "To divide family groups.",
+          D: "To mark property lines."
+        }
+      },
+      {
+        q: "3. How does oral storytelling help preserve Maasai culture?",
+        ans: "B",
+        opts: {
+          A: "It encourages people to move to cities.",
+          B: "It teaches history, values, and survival skills to younger generations.",
+          C: "It replaces formal education.",
+          D: "It allows stories to be sold to tourists."
+        }
+      },
+      {
+        q: "4. Why might the Maasai face difficulties maintaining their traditional lifestyle today?",
+        ans: "B",
+        opts: {
+          A: "All Maasai people have moved away from rural areas.",
+          B: "Climate change and land development affect grazing areas and resources.",
+          C: "Their language is no longer spoken.",
+          D: "Cattle are illegal in East Africa."
+        }
+      },
+      {
+        q: "5. Which action would best help Maasai communities preserve their culture while adapting to modern life?",
+        ans: "C",
+        opts: {
+          A: "Refusing all forms of education.",
+          B: "Depending only on tourism for income.",
+          C: "Combining education with the preservation of language, traditions, and customs.",
+          D: "Abandoning all traditional practices."
+        }
+      },
+      {
+        q: "6. A severe drought lasts several years in a Maasai region. Which outcome is most likely?",
+        ans: "B",
+        opts: {
+          A: "Traditional stories become less important than before.",
+          B: "Livestock may struggle to survive, affecting community livelihoods.",
+          C: "Villages become larger because people stop moving.",
+          D: "More water and grass become available."
+        }
+      }
+    ];
+
+    function initActivity7() {
+      const container = document.getElementById('reading-questions-container');
+      container.innerHTML = readingQuestions.map((item, idx) => `
+        <div id="act7-card-${idx}" class="p-4 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200 dark:border-stone-700 space-y-2.5">
+          <p class="font-bold text-sm sm:text-base text-stone-900 dark:text-amber-100">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${Object.entries(item.opts).map(([letter, text]) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-[#1E1613] cursor-pointer hover:border-blue-500 transition">
+                <input type="radio" name="act7-q-${idx}" value="${letter}" class="w-4 h-4 text-blue-600 focus:ring-blue-500" />
+                <span class="text-sm text-stone-800 dark:text-stone-200"><strong>${letter}.</strong> ${text}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p id="act7-fb-${idx}" class="hidden text-xs font-extrabold"></p>
+        </div>
+      `).join('');
+    }
+
+    function checkActivity7() {
+      if (state.checked[7]) return;
+      let earned = 0;
+
+      readingQuestions.forEach((item, idx) => {
+        const radios = document.querySelectorAll(`input[name="act7-q-${idx}"]`);
+        const card = document.getElementById(`act7-card-${idx}`);
+        const fb = document.getElementById(`act7-fb-${idx}`);
+        let selectedVal = null;
+
+        radios.forEach(r => {
+          if (r.checked) selectedVal = r.value;
+          r.disabled = true;
+        });
+
+        fb.classList.remove('hidden');
+        if (selectedVal === item.ans) {
+          earned++;
+          card.classList.add('answer-correct');
+          fb.className = "text-xs font-extrabold text-emerald-700 dark:text-emerald-300";
+          fb.textContent = `✓ Correct! (${item.ans})`;
+        } else {
+          card.classList.add('answer-incorrect');
+          fb.className = "text-xs font-extrabold text-red-700 dark:text-red-300";
+          fb.textContent = `✗ Incorrect. Correct Answer: ${item.ans}. ${item.opts[item.ans]}`;
+        }
+      });
+
+      state.scores[7].earned = earned;
+      const mainFb = document.getElementById('feedback-7');
+      mainFb.classList.remove('hidden');
+      mainFb.className = earned >= 5
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      mainFb.innerHTML = `<p class="font-bold text-base">Activity 7 Reading Comprehension Score: ${earned} / 6</p>`;
+      markActivityChecked(7, earned >= 5);
+    }
+
+    /* ============================================================
+       10. ACTIVITY 8: SYNTAX (10 B2 Sentences + Drag/Tap + Audio)
+       ============================================================ */
+    const syntaxSentences = [
+      "Young Maasai warriors traditionally wear vibrant red shúkàs to symbolize bravery.",
+      "Community elders frequently share ancestral wisdom through captivating oral stories.",
+      "Maasai women skillfully construct sturdy homes using natural local materials.",
+      "Thorny acacia fences effectively protect villagers and cattle from nocturnal predators.",
+      "Intricate beadwork patterns clearly represent a person's age and social status.",
+      "Semi-nomadic pastoralists regularly migrate across East Africa in search of water.",
+      "Modern Maasai youth increasingly attend school while honoring cultural traditions.",
+      "Severe seasonal droughts drastically reduce grazing land for precious livestock herds.",
+      "Respect for elders remains deeply rooted in every Maasai community.",
+      "The resilient Maasai people harmoniously balance timeless heritage with modern opportunities."
+    ];
+
+    let syntaxState = [];
+
+    function initActivity8() {
+      syntaxState = syntaxSentences.map(sentence => {
+        const words = sentence.split(' ');
+        let shuffled = [...words];
+        do {
+          shuffled.sort(() => Math.random() - 0.5);
+        } while (shuffled.join(' ') === sentence);
+        return { bank: shuffled, answer: [] };
+      });
+      renderSyntaxAll();
+    }
+
+    function speakSentence(idx) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(syntaxSentences[idx]);
+        utter.rate = 0.92;
+        utter.lang = 'en-US';
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function renderSyntaxAll() {
+      const container = document.getElementById('syntax-container');
+      container.innerHTML = syntaxSentences.map((sentence, sIdx) => {
+        const st = syntaxState[sIdx];
+        return `
+          <div id="act8-card-${sIdx}" class="p-4 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200 dark:border-stone-700 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-sm text-orange-800 dark:text-amber-300">Sentence ${sIdx + 1}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="speakSentence(${sIdx})"
+                  class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition">
+                  🔊 Listen
+                </button>
+                ${!state.checked[8] ? `
+                  <button type="button" onclick="resetSyntaxRow(${sIdx})"
+                    class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-200 dark:bg-stone-700 text-stone-800 dark:text-stone-200 hover:bg-stone-300 transition">
+                    ↺ Reset
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Answer Drop Zone (Shiny Blue Border) -->
+            <div class="shiny-blue-box min-h-[52px] p-2.5 bg-white dark:bg-[#181210] flex flex-wrap gap-2 items-center"
+                 ondragover="event.preventDefault()"
+                 ondrop="handleSyntaxDrop(event, ${sIdx}, 'answer')">
+              ${st.answer.length === 0
+                ? `<span class="text-xs text-stone-400 italic">Drag or tap word tiles below to build the sentence here...</span>`
+                : st.answer.map((w, wIdx) => `
+                    <button type="button"
+                      draggable="${!state.checked[8]}"
+                      ondragstart="handleSyntaxDragStart(event, ${sIdx}, 'answer', ${wIdx})"
+                      onclick="moveSyntaxWord(${sIdx}, 'answer', ${wIdx})"
+                      class="word-chip px-3 py-1.5 rounded-lg text-sm font-bold bg-blue-600 text-white shadow-sm hover:bg-blue-700">
+                      ${w}
+                    </button>
+                  `).join('')
+              }
+            </div>
+
+            <!-- Shuffled Word Bank -->
+            <div class="min-h-[44px] p-2 rounded-xl bg-amber-100/60 dark:bg-stone-800/70 flex flex-wrap gap-2 items-center"
+                 ondragover="event.preventDefault()"
+                 ondrop="handleSyntaxDrop(event, ${sIdx}, 'bank')">
+              ${st.bank.map((w, wIdx) => `
+                <button type="button"
+                  draggable="${!state.checked[8]}"
+                  ondragstart="handleSyntaxDragStart(event, ${sIdx}, 'bank', ${wIdx})"
+                  onclick="moveSyntaxWord(${sIdx}, 'bank', ${wIdx})"
+                  class="word-chip px-3 py-1.5 rounded-lg text-sm font-semibold bg-white dark:bg-[#211815] border border-amber-300 dark:border-stone-600 text-stone-900 dark:text-amber-100 shadow-sm hover:border-orange-500">
+                  ${w}
+                </button>
+              `).join('')}
+            </div>
+
+            <p id="act8-fb-${sIdx}" class="hidden text-xs font-extrabold"></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let draggedSyntax = null;
+    function handleSyntaxDragStart(e, sIdx, zone, wIdx) {
+      draggedSyntax = { sIdx, zone, wIdx };
+    }
+
+    function handleSyntaxDrop(e, targetSIdx, targetZone) {
+      e.preventDefault();
+      if (state.checked[8] || !draggedSyntax || draggedSyntax.sIdx !== targetSIdx) return;
+      const { zone, wIdx } = draggedSyntax;
+      if (zone !== targetZone) {
+        moveSyntaxWord(targetSIdx, zone, wIdx);
+      }
+      draggedSyntax = null;
+    }
+
+    function moveSyntaxWord(sIdx, fromZone, wIdx) {
+      if (state.checked[8]) return;
+      const st = syntaxState[sIdx];
+      if (fromZone === 'bank') {
+        const [word] = st.bank.splice(wIdx, 1);
+        st.answer.push(word);
+      } else {
+        const [word] = st.answer.splice(wIdx, 1);
+        st.bank.push(word);
+      }
+      renderSyntaxAll();
+    }
+
+    function resetSyntaxRow(sIdx) {
+      if (state.checked[8]) return;
+      const st = syntaxState[sIdx];
+      st.bank = st.bank.concat(st.answer).sort(() => Math.random() - 0.5);
+      st.answer = [];
+      renderSyntaxAll();
+    }
+
+    function checkActivity8() {
+      if (state.checked[8]) return;
+      let earned = 0;
+
+      syntaxSentences.forEach((correctSentence, sIdx) => {
+        const built = syntaxState[sIdx].answer.join(' ');
+        const card = document.getElementById(`act8-card-${sIdx}`);
+        const fb = document.getElementById(`act8-fb-${sIdx}`);
+        fb.classList.remove('hidden');
+
+        if (built === correctSentence) {
+          earned++;
+          card.classList.add('answer-correct');
+          fb.className = "text-xs font-extrabold text-emerald-700 dark:text-emerald-300";
+          fb.textContent = "✓ Perfect sentence syntax!";
+        } else {
+          card.classList.add('answer-incorrect');
+          fb.className = "text-xs font-extrabold text-red-700 dark:text-red-300";
+          fb.textContent = `✗ Correct order: "${correctSentence}"`;
+        }
+      });
+
+      state.scores[8].earned = earned;
+      const mainFb = document.getElementById('feedback-8');
+      mainFb.classList.remove('hidden');
+      mainFb.className = earned >= 8
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      mainFb.innerHTML = `<p class="font-bold text-base">Activity 8 Syntax Score: ${earned} / 10 sentences ordered correctly.</p>`;
+      markActivityChecked(8, earned >= 8);
+      renderSyntaxAll();
+    }
+
+    /* ============================================================
+       11. ACTIVITIES 9 & 10: LITERATURE CLOSE READS
+       ============================================================ */
+    function checkActivity9() {
+      if (state.checked[9]) return;
+      const q1 = document.getElementById('act9-q1');
+      const q2 = document.getElementById('act9-q2');
+      q1.disabled = true; q2.disabled = true;
+      q1.classList.add('locked-input'); q2.classList.add('locked-input');
+
+      let earned = 0;
+      const t1 = q1.value.toLowerCase();
+      const t2 = q2.value.toLowerCase();
+
+      if (t1.length >= 15 && (t1.includes('jealous') || t1.includes('girl') || t1.includes('rival') || t1.includes('fail') || t1.includes('hatred') || t1.includes('medoto'))) {
+        earned++;
+        q1.classList.add('answer-correct');
+      } else {
+        q1.classList.add('answer-incorrect');
+      }
+
+      if (t2.length >= 15 && (t2.includes('fear') || t2.includes('fail') || t2.includes('doubt') || t2.includes('hesitat') || t2.includes('shame') || t2.includes('brave') || t2.includes('courage'))) {
+        earned++;
+        q2.classList.add('answer-correct');
+      } else {
+        q2.classList.add('answer-incorrect');
+      }
+
+      state.scores[9].earned = earned;
+      const fb = document.getElementById('feedback-9');
+      fb.classList.remove('hidden');
+      fb.className = "mt-6 p-4 rounded-xl border border-blue-400 bg-blue-50 dark:bg-blue-950/40 text-stone-900 dark:text-stone-100 text-sm space-y-2";
+      fb.innerHTML = `
+        <p class="font-extrabold text-base text-blue-800 dark:text-blue-300">Activity 9 Score: ${earned} / 2 • Official Answer Key (Accept similar answers):</p>
+        <p><strong>1. Building conflict between Temas &amp; Medoto:</strong> The boxed detail reveals that Medoto is jealous of Temas over a girl, making their conflict personal and motivating Medoto to hope Temas fails or embarrasses himself during the lion hunt.</p>
+        <p><strong>2. Internal conflict plaguing Temas:</strong> Temas is struggling with self-doubt and the fear of failure—worrying that he might hesitate during the lion hunt and bring shame instead of proving his bravery as a warrior.</p>
+      `;
+      markActivityChecked(9, earned === 2);
+    }
+
+    function checkActivity10() {
+      if (state.checked[10]) return;
+      const q1 = document.getElementById('act10-q1');
+      const q2 = document.getElementById('act10-q2');
+      q1.disabled = true; q2.disabled = true;
+      q1.classList.add('locked-input'); q2.classList.add('locked-input');
+
+      let earned = 0;
+      const t1 = q1.value.toLowerCase();
+      const t2 = q2.value.toLowerCase();
+
+      if (t1.length >= 15 && (t1.includes('respect') || t1.includes('friend') || t1.includes('stone') || t1.includes('help') || t1.includes('understand') || t1.includes('greater warrior') || t1.includes('fear'))) {
+        earned++;
+        q1.classList.add('answer-correct');
+      } else {
+        q1.classList.add('answer-incorrect');
+      }
+
+      if (t2.length >= 15 && (t2.includes('girl') || t2.includes('barrier') || t2.includes('affection') || t2.includes('choose') || t2.includes('rival'))) {
+        earned++;
+        q2.classList.add('answer-correct');
+      } else {
+        q2.classList.add('answer-incorrect');
+      }
+
+      state.scores[10].earned = earned;
+      const fb = document.getElementById('feedback-10');
+      fb.classList.remove('hidden');
+      fb.className = "mt-6 p-4 rounded-xl border border-blue-400 bg-blue-50 dark:bg-blue-950/40 text-stone-900 dark:text-stone-100 text-sm space-y-2";
+      fb.innerHTML = `
+        <p class="font-extrabold text-base text-blue-800 dark:text-blue-300">Activity 10 Score: ${earned} / 2 • Official Answer Key (Accept similar answers):</p>
+        <p><strong>1. How the conflict changed:</strong> Hostility and jealousy shift into mutual respect and understanding. Medoto helps Temas succeed by throwing the stone to make the lion charge, confesses his own fear that Temas was braver, and calls Temas "a greater warrior."</p>
+        <p><strong>2. What remains unresolved:</strong> Their rivalry over the girl remains unresolved—the passage notes that "the vision of a girl" still stood between them "like a barrier," leaving their competition for her affection unsettled.</p>
+      `;
+      markActivityChecked(10, earned === 2);
+    }
+
+    /* ============================================================
+       12. ACTIVITY 11: SAT VOCABULARY (20 Words, 5 Shuffled Options)
+       ============================================================ */
+    const satVocabList = [
+      "absolve", "abstemious", "abstract", "abstruse", "abut",
+      "abysmal", "accede", "acclivity", "accolade", "accouterments",
+      "accretion", "accrue", "acerbity", "acme", "acquiesce",
+      "acquit", "acrid", "acrimony", "actuate", "acumen"
+    ];
+
+    const satSentences = [
+      { before: "1. The council of elders voted to", after: "the young herder of any blame after learning the sudden storm had scattered the cattle.", ans: "absolve" },
+      { before: "2. Living an", after: "lifestyle on the open plains, the seasoned guide consumed only modest portions of dried meat and milk.", ans: "abstemious" },
+      { before: "3. Rather than speaking in", after: "philosophical terms, the elder used concrete parables from daily village life.", ans: "abstract" },
+      { before: "4. The archaeologist struggled to decipher the", after: "ancient inscriptions carved deeply into the volcanic rock.", ans: "abstruse" },
+      { before: "5. The community’s communal grazing pastures directly", after: "the protected wildlife reserve along the river.", ans: "abut" },
+      { before: "6. After months without rainfall, the", after: "condition of the dried riverbed threatened the entire harvest.", ans: "abysmal" },
+      { before: "7. Recognizing the wisdom of the proposal, the village leaders agreed to", after: "to the conservation plan.", ans: "accede" },
+      { before: "8. The hikers paused to catch their breath before climbing the steep", after: "leading up to the escarpment.", ans: "acclivity" },
+      { before: "9. Winning the national environmental prize was the highest", after: "awarded to the young Maasai conservationist.", ans: "accolade" },
+      { before: "10. The warrior carefully inspected his ceremonial", after: ", including his beaded belt, shield, and ochre-dyed shúkà.", ans: "accouterments" },
+      { before: "11. Over thousands of years, the gradual", after: "of mineral deposits formed dramatic limestone cliffs across the valley.", ans: "accretion" },
+      { before: "12. Sustainable ecotourism allows significant economic benefits to", after: "directly to local schools and clinics.", ans: "accrue" },
+      { before: "13. Although the critic spoke with sharp", after: ", the young author responded with calm dignity and grace.", ans: "acerbity" },
+      { before: "14. Reaching the snow-capped summit of Mount Kilimanjaro represented the", after: "of their expedition.", ans: "acme" },
+      { before: "15. Reluctant to prolong the dispute, both neighbors decided to", after: "to the mediator’s fair compromise.", ans: "acquiesce" },
+      { before: "16. After reviewing all eyewitness testimony, the tribal court voted to", after: "the accused traveler of wrongdoing.", ans: "acquit" },
+      { before: "17. Thick clouds of", after: "smoke drifted across the camp when damp acacia branches were placed on the fire.", ans: "acrid" },
+      { before: "18. Years of", after: "between the two rival clans finally dissolved when they united to build a shared well.", ans: "acrimony" },
+      { before: "19. A deep sense of duty to protect his family helped", after: "the young warrior’s courageous decision.", ans: "actuate" },
+      { before: "20. Her remarkable business", after: "enabled the women’s beadwork cooperative to expand into international markets.", ans: "acumen" }
+    ];
+
+    function initActivity11() {
+      const container = document.getElementById('sat-container');
+      container.innerHTML = satSentences.map((item, idx) => {
+        // Pick 4 distinct distractors + 1 correct answer = 5 shuffled options
+        const distractors = satVocabList
+          .filter(w => w !== item.ans)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 4);
+        const fiveOptions = [item.ans, ...distractors].sort(() => Math.random() - 0.5);
+
+        return `
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-[#2A1F1B] border border-amber-200/70 dark:border-stone-700 flex flex-wrap items-center gap-2 text-sm sm:text-base">
+            <span>${item.before}</span>
+            <select id="act11-sel-${idx}" aria-label="SAT Vocabulary sentence ${idx + 1}"
+              class="shiny-blue-box px-3 py-1.5 text-sm font-bold bg-white dark:bg-[#181210] text-stone-900 dark:text-white">
+              <option value="">-- choose word --</option>
+              ${fiveOptions.map(w => `<option value="${w}">${w}</option>`).join('')}
+            </select>
+            <span>${item.after}</span>
+            <span id="act11-mark-${idx}" class="hidden text-xs font-extrabold ml-auto"></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function checkActivity11() {
+      if (state.checked[11]) return;
+      let earned = 0;
+
+      satSentences.forEach((item, idx) => {
+        const sel = document.getElementById(`act11-sel-${idx}`);
+        const mark = document.getElementById(`act11-mark-${idx}`);
+        sel.disabled = true;
+        sel.classList.add('locked-input');
+        mark.classList.remove('hidden');
+
+        if (sel.value === item.ans) {
+          earned++;
+          sel.classList.add('answer-correct');
+          mark.className = "text-xs font-extrabold text-emerald-700 dark:text-emerald-300 ml-auto";
+          mark.textContent = "✓ Correct";
+        } else {
+          sel.classList.add('answer-incorrect');
+          mark.className = "text-xs font-extrabold text-red-700 dark:text-red-300 ml-auto";
+          mark.textContent = `✗ Answer: ${item.ans}`;
+        }
+      });
+
+      state.scores[11].earned = earned;
+      const fb = document.getElementById('feedback-11');
+      fb.classList.remove('hidden');
+      fb.className = earned >= 15
+        ? "mt-6 p-4 rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 text-sm"
+        : "mt-6 p-4 rounded-xl border border-amber-400 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 text-sm";
+      fb.innerHTML = `<p class="font-bold text-base">Activity 11 SAT Vocabulary Score: ${earned} / 20 (${Math.round((earned / 20) * 100)}%)</p>`;
+      markActivityChecked(11, earned >= 15);
+    }
+
+    /* ============================================================
+       13. SUBMIT WORKSHEET, COLORFUL CHARTS & 8 RECOMMENDATIONS
+       ============================================================ */
+    function submitWorksheet() {
+      // Allow user to check results even if they have NOT completed all activities
+      const nameVal = document.getElementById('studentName').value.trim() || "Student (Name Not Entered)";
+      const dateVal = document.getElementById('studentDate').value || "Date Not Selected";
+
+      document.getElementById('res-student-name').textContent = nameVal;
+      document.getElementById('res-student-date').textContent = dateVal;
+
+      let totalEarned = 0;
+      let totalMax = 0;
+      for (let i = 1; i <= 11; i++) {
+        totalEarned += state.scores[i].earned;
+        totalMax += state.scores[i].max;
+      }
+
+      const overallPct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      let grade = "F";
+      if (overallPct >= 90) grade = "A (Exemplary)";
+      else if (overallPct >= 80) grade = "B (Proficient)";
+      else if (overallPct >= 70) grade = "C (Developing)";
+      else if (overallPct >= 60) grade = "D (Emerging)";
+      else grade = "Needs Practice";
+
+      document.getElementById('res-overall-pct').textContent = `${overallPct}%`;
+      document.getElementById('res-letter-grade').textContent = grade;
+      document.getElementById('res-points-summary').textContent = `${totalEarned} / ${totalMax} total points earned across 11 activities`;
+
+      // Personalized Teacher Feedback
+      const checkedCount = Object.values(state.checked).filter(Boolean).length;
+      let teacherMsg = "";
+      if (checkedCount < 11) {
+        teacherMsg = `You have checked ${checkedCount} of 11 activities so far, achieving an overall score of ${overallPct}%. Remember that you can return to any unchecked activity to complete and verify your answers before printing your final report!`;
+      } else if (overallPct >= 85) {
+        teacherMsg = `Outstanding work, ${nameVal}! You demonstrated strong command of English adverbs, B2 syntax, listening comprehension, and SAT vocabulary while engaging thoughtfully with Maasai culture and literature.`;
+      } else if (overallPct >= 70) {
+        teacherMsg = `Solid effort, ${nameVal}! You have a good foundation in adverb usage and reading comprehension. Review the colorful charts and 8 targeted recommendations below to turn your developing skills into mastery.`;
+      } else {
+        teacherMsg = `Thank you for your effort, ${nameVal}. Use the activity breakdown and 8 specific study recommendations below to review adverb placement rules, listening accuracy, and SAT context clues.`;
+      }
+      document.getElementById('res-teacher-feedback').textContent = teacherMsg;
+
+      renderResultsTable();
+      renderSkillBars();
+      generate8Recommendations(overallPct, checkedCount);
+      goToSection(12);
+      setTimeout(renderCharts, 60);
+    }
+
+    const rainbowColors = [
+      "#EF4444", "#F97316", "#F59E0B", "#84CC16", "#10B981", "#06B6D4",
+      "#3B82F6", "#6366F1", "#8B5CF6", "#D946EF", "#EC4899"
+    ];
+
+    function renderResultsTable() {
+      const tbody = document.getElementById('res-activity-table');
+      let rows = "";
+      for (let i = 1; i <= 11; i++) {
+        const sc = state.scores[i];
+        const pct = Math.round((sc.earned / sc.max) * 100);
+        const isChecked = state.checked[i];
+        const color = rainbowColors[i - 1];
+
+        rows += `
+          <tr class="hover:bg-amber-50/50 dark:hover:bg-stone-800/40">
+            <td class="p-3 font-bold text-stone-900 dark:text-amber-50">${sc.label}</td>
+            <td class="p-3 text-stone-600 dark:text-stone-300">${sc.skill}</td>
+            <td class="p-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isChecked
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'
+                : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200'}">
+                ${isChecked ? 'Checked' : 'Unchecked'}
+              </span>
+            </td>
+            <td class="p-3 font-extrabold text-stone-900 dark:text-white">${sc.earned} / ${sc.max} (${pct}%)</td>
+            <td class="p-3 w-40">
+              <div class="w-full h-3 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
+                <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${color};"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rows;
+    }
+
+    function renderSkillBars() {
+      const domains = [
+        { name: "Grammar & Syntax (Act 3, 4, 8)", earned: state.scores[3].earned + state.scores[4].earned + state.scores[8].earned, max: 38, color: "#F97316" },
+        { name: "Listening & Reading (Act 5, 7)", earned: state.scores[5].earned + state.scores[7].earned, max: 14, color: "#10B981" },
+        { name: "Writing & Literature (Act 1, 2, 9, 10)", earned: state.scores[1].earned + state.scores[2].earned + state.scores[9].earned + state.scores[10].earned, max: 12, color: "#3B82F6" },
+        { name: "SAT Vocabulary (Act 11)", earned: state.scores[11].earned, max: 20, color: "#8B5CF6" }
+      ];
+
+      document.getElementById('skill-bars-container').innerHTML = domains.map(d => {
+        const pct = Math.round((d.earned / d.max) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 dark:text-stone-200 mb-1">
+              <span>${d.name}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-stone-200 dark:bg-stone-700 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background-color: ${d.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCharts() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#FAF5F0' : '#1F1612';
+      const gridColor = isDark ? '#3F302A' : '#E5E7EB';
+
+      // 1. Colorful Bar Chart (Activities 1-11)
+      const barCanvas = document.getElementById('activityBarChart');
+      const bCtx = barCanvas.getContext('2d');
+      bCtx.clearRect(0, 0, barCanvas.width, barCanvas.height);
+
+      const padLeft = 42, padBottom = 38, padTop = 20, padRight = 15;
+      const chartW = barCanvas.width - padLeft - padRight;
+      const chartH = barCanvas.height - padTop - padBottom;
+
+      // Grid lines
+      bCtx.strokeStyle = gridColor;
+      bCtx.fillStyle = textColor;
+      bCtx.font = 'bold 11px Inter, sans-serif';
+      for (let g = 0; g <= 100; g += 25) {
+        const y = padTop + chartH - (g / 100) * chartH;
+        bCtx.beginPath();
+        bCtx.moveTo(padLeft, y);
+        bCtx.lineTo(padLeft + chartW, y);
+        bCtx.stroke();
+        bCtx.fillText(`${g}%`, 6, y + 4);
+      }
+
+      const barGap = 10;
+      const barW = (chartW - barGap * 12) / 11;
+
+      for (let i = 1; i <= 11; i++) {
+        const sc = state.scores[i];
+        const pct = (sc.earned / sc.max) * 100;
+        const bh = (pct / 100) * chartH;
+        const bx = padLeft + barGap + (i - 1) * (barW + barGap);
+        const by = padTop + chartH - bh;
+
+        bCtx.fillStyle = rainbowColors[i - 1];
+        bCtx.beginPath();
+        bCtx.roundRect(bx, by, barW, Math.max(bh, 4), [6, 6, 0, 0]);
+        bCtx.fill();
+
+        bCtx.fillStyle = textColor;
+        bCtx.font = 'bold 10px Inter, sans-serif';
+        bCtx.textAlign = 'center';
+        bCtx.fillText(`${Math.round(pct)}%`, bx + barW / 2, by - 5);
+        bCtx.fillText(`A${i}`, bx + barW / 2, padTop + chartH + 16);
+      }
+
+      // 2. Colorful Donut Chart
+      const donutCanvas = document.getElementById('masteryDonutChart');
+      const dCtx = donutCanvas.getContext('2d');
+      dCtx.clearRect(0, 0, donutCanvas.width, donutCanvas.height);
+
+      let mastered = 0, developing = 0, unattempted = 0;
+      for (let i = 1; i <= 11; i++) {
+        const pct = (state.scores[i].earned / state.scores[i].max) * 100;
+        if (!state.checked[i]) unattempted++;
+        else if (pct >= 75) mastered++;
+        else developing++;
+      }
+
+      const slices = [
+        { label: `Mastered (${mastered})`, count: mastered, color: '#10B981' },
+        { label: `Review (${developing})`, count: developing, color: '#F59E0B' },
+        { label: `Unchecked (${unattempted})`, count: unattempted, color: '#6366F1' }
+      ];
+
+      const cx = 120, cy = 88, radius = 64, innerR = 36;
+      let startAngle = -Math.PI / 2;
+      slices.forEach(sl => {
+        if (sl.count === 0) return;
+        const sliceAngle = (sl.count / 11) * Math.PI * 2;
+        dCtx.beginPath();
+        dCtx.moveTo(cx, cy);
+        dCtx.arc(cx, cy, radius, startAngle, startAngle + sliceAngle);
+        dCtx.closePath();
+        dCtx.fillStyle = sl.color;
+        dCtx.fill();
+        startAngle += sliceAngle;
+      });
+
+      // Donut hole
+      dCtx.beginPath();
+      dCtx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      dCtx.fillStyle = isDark ? '#1A1310' : '#FAFAF9';
+      dCtx.fill();
+
+      dCtx.fillStyle = textColor;
+      dCtx.font = 'extrabold 13px Inter, sans-serif';
+      dCtx.textAlign = 'center';
+      dCtx.fillText(`${mastered}/11`, cx, cy + 5);
+
+      // Legend below donut
+      let lx = 12;
+      dCtx.font = 'bold 10px Inter, sans-serif';
+      dCtx.textAlign = 'left';
+      slices.forEach(sl => {
+        dCtx.fillStyle = sl.color;
+        dCtx.fillRect(lx, 172, 10, 10);
+        dCtx.fillStyle = textColor;
+        dCtx.fillText(sl.label, lx + 13, 181);
+        lx += 78;
+      });
+    }
+
+    function generate8Recommendations(overallPct, checkedCount) {
+      const recs = [];
+
+      // 1. Completion check
+      if (checkedCount < 11) {
+        recs.push(`Complete and click "Check Answers" on all remaining ${11 - checkedCount} unchecked activity section(s) to record a full diagnostic score.`);
+      } else {
+        recs.push(`Maintain your consistent study discipline by reviewing all 11 checked sections and comparing your responses against Mr. Rocha’s C1 model examples.`);
+      }
+
+      // 2. Writing & Adverb Integration (Act 1 & 2)
+      const wScore = state.scores[1].earned + state.scores[2].earned;
+      if (wScore < 7) {
+        recs.push(`Strengthen your summary writing in Activities 1 & 2 by drafting full 8–12 word sentences that incorporate at least one manner or sentence adverb (e.g., "vividly," "historically").`);
+      } else {
+        recs.push(`Elevate your descriptive summaries in Activities 1 & 2 to CEFR C1 level by opening sentences with conjunctive adverbs such as "Notwithstanding" or "Consequently."`);
+      }
+
+      // 3. Dialogue Pragmatics (Act 3)
+      if (state.scores[3].earned < 7) {
+        recs.push(`Review Activity 3’s B2 dialogue to practice matching conversational cues—especially distinctions between "hard" vs. "hardly" and sentence-initial adverbs.`);
+      } else {
+        recs.push(`Practice conversational fluency by role-playing Activity 3’s B2 dialogue aloud with a classmate to reinforce natural adverb placement in spoken English.`);
+      }
+
+      // 4. Grammar Rules (Act 4)
+      if (state.scores[4].earned < 16) {
+        recs.push(`Revisit Activity 4’s Grammar Guide: focus on placing adverbs of frequency before the main verb and never separating a verb from its direct object.`);
+      } else {
+        recs.push(`Build on your strong Activity 4 grammar performance by categorizing adverbs into manner, frequency, degree, time, and place in your personal study notebook.`);
+      }
+
+      // 5. Listening Dictation (Act 5)
+      if (state.scores[5].earned < 6) {
+        recs.push(`Improve auditory precision in Activity 5 by listening to Audio 1–8 twice: first for overall meaning, and second to catch "-ly" adverb endings and punctuation.`);
+      } else {
+        recs.push(`Continue honing your academic listening skills from Activity 5 by transcribing short documentary clips about East African geography and wildlife.`);
+      }
+
+      // 6. Visual Focus & Puzzle (Act 6)
+      if (state.scores[6].earned < 28) {
+        recs.push(`Use Activity 6’s "Do Again" button to practice visual pattern recognition—start by placing corner and border tiles of Image 5 before filling center details.`);
+      } else {
+        recs.push(`Great spatial concentration on Activity 6! Take short 3-minute visual brain-breaks between intensive grammar drills to sustain focus.`);
+      }
+
+      // 7. Reading & Literature (Act 7, 9, 10)
+      const litScore = state.scores[7].earned + state.scores[9].earned + state.scores[10].earned;
+      if (litScore < 8) {
+        recs.push(`In Activities 7, 9, and 10, underline textual evidence before answering—specifically tracking how Temas and Medoto’s conflict evolves from rivalry to mutual respect.`);
+      } else {
+        recs.push(`Deepen your literary analysis from Activities 9 & 10 by writing a short paragraph comparing internal conflict (self-doubt) with external rivalry in Maasai coming-of-age stories.`);
+      }
+
+      // 8. SAT Vocabulary (Act 11)
+      if (state.scores[11].earned < 16) {
+        recs.push(`Create flashcards for the 20 SAT "A-words" in Activity 11 (such as "acumen," "abstemious," "acrimony," and "acquiesce") and write one original sentence per word.`);
+      } else {
+        recs.push(`Apply your strong Activity 11 SAT vocabulary mastery by pairing high-level nouns like "acumen" and "acrimony" with precise adverbs in your next essay.`);
+      }
+
+      document.getElementById('res-recommendations-list').innerHTML = recs
+        .slice(0, 8)
+        .map(r => `<li class="p-3 rounded-xl bg-white/80 dark:bg-[#211815]/90 border border-amber-200/80 dark:border-stone-700 leading-relaxed">${r}</li>`)
+        .join('');
+    }
+
+    function printResults() {
+      // Ensure Results section is visible and window is scrolled to very top before printing
+      if (state.currentSection !== 12) {
+        submitWorksheet();
+      }
+      window.scrollTo(0, 0);
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
+    /* ============================================================
+       14. INITIALIZE WORKSHEET ON LOAD
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default date input to today's local date while allowing user dropdown calendar selection
+      const dateInput = document.getElementById('studentDate');
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        dateInput.value = `${yyyy}-${mm}-${dd}`;
+      }
+
+      initActivity3();
+      initActivity4();
+      initActivity5();
+      initPuzzle();
+      initActivity7();
+      initActivity8();
+      initActivity11();
+      updateProgressUI();
+    });
+  </script>
+</body>
+</html>
